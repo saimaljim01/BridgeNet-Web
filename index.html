@@ -5,399 +5,193 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BridgeNet</title>
   <style>
-    :root {
-      --primary: #0B2545;
-      --secondary: #13A8A8;
-      --accent: #F5A524;
-      --light-bg: #F4F7FA;
-      --text: #1F2A37;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--light-bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .snake-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .snake-layer svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .milestones-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .corner-milestone {
-      position: absolute;
-      width: min(360px, 38vw);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .corner-milestone.left-side {
-      text-align: right;
-    }
-
-    .corner-milestone.right-side {
-      text-align: left;
-    }
-
-    .corner-milestone.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .corner-milestone .milestone-tag {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--secondary);
-      margin-bottom: 0.45rem;
-    }
-
-    .corner-milestone h2 {
-      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--primary);
-      margin-bottom: 0.55rem;
-    }
-
-    .corner-milestone h2 .accent {
-      color: var(--accent);
-    }
-
-    .corner-milestone p {
-      font-size: clamp(0.92rem, 1.15vw, 1.05rem);
-      line-height: 1.55;
-      color: var(--text);
+    :root { --primary: #0B2545; --secondary: #13A8A8; --accent: #F5A524; --light-bg: #F4F7FA; --text: #1F2A37; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { position: relative; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F4F7FA 55%, #E5ECF3 100%); color: var(--text); font-family: system-ui, sans-serif; overflow-x: hidden; }
+    .env-bg, .snake-stage, .stage { position: fixed; inset: 0; pointer-events: none; }
+    .env-bg { z-index: 0; overflow: hidden; opacity: .38; }
+    .env-layer { position: absolute; inset: -6%; width: 112%; height: 112%; will-change: transform; }
+    svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .snake-stage { z-index: 2; }
+    .stage { z-index: 3; }
+    .hero { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: min(560px, 84vw); transition: opacity .5s ease, transform .5s ease; }
+    .hero.hide { opacity: 0; transform: translate(-50%, -62%); }
+    .hero small { display: block; font: 700 .78rem ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--secondary); margin-bottom: .6rem; }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); color: var(--primary); letter-spacing: -.02em; line-height: 1.08; margin-bottom: .75rem; }
+    .hero p { font-size: clamp(.96rem, 1.25vw, 1.15rem); line-height: 1.6; opacity: .88; }
+    .hero em { display: inline-block; margin-top: 1.35rem; font: 600 .74rem ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .milestone { position: absolute; top: 50%; width: min(370px, 34vw); opacity: 0; transform: translateY(calc(-50% + 16px)); transition: opacity .45s ease, transform .45s ease; }
+    .milestone.right { right: clamp(190px, 21vw, 340px); text-align: right; }
+    .milestone.left { left: clamp(190px, 21vw, 340px); text-align: left; }
+    .milestone.show { opacity: 1; transform: translateY(-50%); }
+    .milestone span { display: block; font: 700 .78rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--secondary); margin-bottom: .5rem; }
+    .milestone h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.2; color: var(--primary); margin-bottom: .65rem; }
+    .milestone h2 b { color: var(--accent); }
+    .milestone p { font-size: clamp(.92rem, 1.12vw, 1.06rem); line-height: 1.65; }
+    .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 4; }
+    .rail button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: rgba(11,37,69,.22); cursor: pointer; transition: all .35s ease; padding: 0; }
+    .rail button.on { height: 24px; background: var(--secondary); }
+    .hud { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); font: 700 .74rem ui-monospace, monospace; letter-spacing: .12em; color: var(--primary); background: rgba(255,255,255,.78); backdrop-filter: blur(8px); padding: .42rem .9rem; border-radius: 99px; border: 1px solid rgba(11,37,69,.1); z-index: 4; }
+    @media (max-width: 720px) {
+      .milestone { width: min(295px, 78vw); background: rgba(244,247,250,.92); backdrop-filter: blur(8px); padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid rgba(11,37,69,.1); }
+      .milestone.right { right: 8vw; } .milestone.left { left: 8vw; } .env-layer { opacity: .65; } .rail { right: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="snake-layer" aria-hidden="true">
-    <svg id="snake-svg">
+  <div class="env-bg" aria-hidden="true">
+    <svg class="env-layer" id="px-back" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="viewport-fade-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
-          <stop offset="0%" stop-color="#000000" />
-          <stop offset="100%" stop-color="#FFFFFF" />
-        </linearGradient>
-        <mask id="snake-reveal-mask" maskUnits="userSpaceOnUse">
-          <path
-            id="snake-mask-stroke"
-            fill="none"
-            stroke="url(#viewport-fade-grad)"
-            stroke-width="24"
-            stroke-linecap="butt"
-            stroke-linejoin="round"
-          />
-        </mask>
+        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#9BB0C4" opacity=".32"/></pattern>
+        <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <path
-        id="snake-trail"
-        fill="none"
-        stroke="#1F2A37"
-        stroke-width="3.5"
-        stroke-dasharray="11 9"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        mask="url(#snake-reveal-mask)"
-        visibility="hidden"
-      />
+      <circle cx="230" cy="180" r="170" fill="url(#dots)"/><circle cx="1210" cy="180" r="170" fill="url(#dots)"/>
+      <circle cx="230" cy="720" r="170" fill="url(#dots)"/><circle cx="1210" cy="720" r="170" fill="url(#dots)"/>
+      <g stroke="#4E6E8E" stroke-width="1.4" fill="none" opacity=".75">
+        <path d="M0 150H90L135 105H260L305 60H560M0 175H75L115 215H245L290 170H490M140 0V80L185 125H380M0 750H90L135 795H260L305 840H560M0 725H75L115 685H245L290 730H490M140 900V820L185 775H380"/>
+        <path d="M1440 150H1350L1305 105H1180L1135 60H880M1440 175H1365L1325 215H1195L1150 170H950M1300 0V80L1255 125H1060M1440 750H1350L1305 795H1180L1135 840H880M1440 725H1365L1325 685H1195L1150 730H950M1300 900V820L1255 775H1060"/>
+        <path d="M165 255V350M165 550V645M1275 255V350M1275 550V645"/>
+      </g>
+      <g stroke="#F5A524" stroke-width="1.6" opacity=".8"><path d="M440 130H530M910 130H1000M440 770H530M910 770H1000"/></g>
+      <g fill="#7EA3C2" opacity=".45">
+        <path d="M325 162c18-16 48-24 72-18-14 14-42 24-72 18zM1115 162c-18-16-48-24-72-18 14 14 42 24 72 18zM325 738c18 16 48 24 72 18-14 14-42-24-72-18zM1115 738c-18 16-48 24-72 18 14-14 42-24 72-18z"/>
+      </g>
+    </svg>
+    <svg class="env-layer" id="px-front" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g id="meshes" stroke="#13A8A8" stroke-width="1.25" opacity=".75"></g>
+      <g id="globes"></g>
     </svg>
   </div>
-
-  <div class="milestones-layer" id="milestones-layer"></div>
-
+  <div class="snake-stage" aria-hidden="true"><svg id="svg">
+    <defs>
+      <linearGradient id="tgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
+        <stop offset="0%" stop-color="#1F2A37" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#1F2A37" stop-opacity=".45"/>
+        <stop offset="100%" stop-color="#1F2A37" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
+    <path id="trail" fill="none" stroke="url(#tgrad)" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="butt" visibility="hidden"/>
+  </svg></div>
+  <div class="stage" id="nodes">
+    <header class="hero" id="hero">
+      <small>Rural Community Edge Architecture</small>
+      <h1>BridgeNet</h1>
+      <p>Low-cost, off-grid resilient Wi-Fi mesh and zero-app captive gateway extending a single uplink across dispersed settlements.</p>
+      <em>Scroll to trace the path ↓</em>
+    </header>
+  </div>
+  <nav class="rail" id="rail" aria-label="Page navigation"></nav>
+  <div class="hud" id="hud">00 / 10</div>
   <script>
-    const svg = document.getElementById("snake-svg");
-    const trailPath = document.getElementById("snake-trail");
-    const maskStroke = document.getElementById("snake-mask-stroke");
-    const fadeGrad = document.getElementById("viewport-fade-grad");
-    const milestonesLayer = document.getElementById("milestones-layer");
-
-    const milestoneContent = [
-      {
-        tag: "01 • Last-Mile Gap",
-        title: "2.6 Billion Offline",
-        body: "Extending a single satellite or 4G/5G backhaul across dispersed rural settlements without on-site IT staff."
-      },
-      {
-        tag: "02 • Node Economics",
-        title: "<span class='accent'>~RM150</span> Per Node",
-        body: "Built on COTS Raspberry Pi 5 and ESP32 hardware—one-third the cost of conventional enterprise controllers."
-      },
-      {
-        tag: "03 • Layer 2 Bridge",
-        title: "Zero Double-NAT",
-        body: "OpenWrt access points run in pure Layer 2 bridge mode with ap_isolate=1 to preserve per-client visibility."
-      },
-      {
-        tag: "04 • Zero-App Portal",
-        title: "RFC 8910 Onboarding",
-        body: "DHCP Option 114 and dnsmasq redirect Android, iOS, and Windows clients automatically in under 3.8 s."
-      },
-      {
-        tag: "05 • High Concurrency",
-        title: "<span class='accent'>&lt;120 ms</span> Latency",
-        body: "A 40-thread Gunicorn/Flask pool handles 50 simultaneous onboarding requests with 0% failure."
-      },
-      {
-        tag: "06 • Adversarial Defense",
-        title: "<span class='accent'>187.5×</span> Tarpit Slowdown",
-        body: "An algorithmic 3 s tarpit stretches 50 credential-stuffing attempts from 0.8 s to 150.0 s without CPU starvation."
-      },
-      {
-        tag: "07 • Fair Queuing",
-        title: "sch_cake Traffic Shaping",
-        body: "Per-host fair queuing eliminates uplink bufferbloat across shared rural satellite and cellular links."
-      },
-      {
-        tag: "08 • Offline Resilience",
-        title: "<span class='accent'>~85 ms</span> SHA-256 Vault",
-        body: "Local NVMe quarantine hashing keeps community files and intranet services running during WAN outages."
-      },
-      {
-        tag: "09 • Off-Grid Ready",
-        title: "12 V Solar DC Rail",
-        body: "Low-draw edge architecture powered directly from off-grid battery and solar microgrids."
-      },
-      {
-        tag: "10 • National Impact",
-        title: "JENDELA &amp; UN SDG 9",
-        body: "Scalable rural connectivity engineered for Orang Asli and underserved communities."
-      }
+    const DATA = [
+      ["01 • Last-Mile Gap", "2.6 Billion Offline", "Extending a single satellite or 4G/5G backhaul across dispersed rural settlements without on-site IT staff."],
+      ["02 • Node Economics", "<b>~RM150</b> Per Node", "Built on COTS Raspberry Pi 5 and ESP32 hardware—one-third the cost of conventional enterprise controllers."],
+      ["03 • Layer 2 Bridge", "Zero Double-NAT", "OpenWrt access points run in pure Layer 2 bridge mode with ap_isolate=1 to preserve per-client visibility."],
+      ["04 • Zero-App Portal", "RFC 8910 Onboarding", "DHCP Option 114 and dnsmasq redirect Android, iOS, and Windows clients automatically in under 3.8 s."],
+      ["05 • High Concurrency", "<b>&lt;120 ms</b> Latency", "A 40-thread Gunicorn/Flask pool handles 50 simultaneous onboarding requests with 0% failure."],
+      ["06 • Adversarial Defense", "<b>187.5×</b> Tarpit Slowdown", "An algorithmic 3 s tarpit stretches 50 credential-stuffing attempts from 0.8 s to 150.0 s without CPU starvation."],
+      ["07 • Fair Queuing", "sch_cake Traffic Shaping", "Per-host fair queuing eliminates uplink bufferbloat across shared rural satellite and cellular links."],
+      ["08 • Offline Resilience", "<b>~85 ms</b> SHA-256 Vault", "Local NVMe quarantine hashing keeps community files and intranet services running during WAN outages."],
+      ["09 • Off-Grid Ready", "12 V Solar DC Rail", "Low-draw edge architecture powered directly from off-grid battery and solar microgrids."],
+      ["10 • National Impact", "JENDELA &amp; UN SDG 9", "Scalable rural connectivity engineered for Orang Asli and underserved communities."]
     ];
+    const $ = id => document.getElementById(id), [svg, trail, tgrad, nodes, hero, rail, hud, pxB, pxF] = ["svg", "trail", "tgrad", "nodes", "hero", "rail", "hud", "px-back", "px-front"].map($);
+    const pts = [[100,105],[180,105],[250,105],[90,165],[140,155],[210,155],[265,165],[120,215],[180,195],[235,230],[165,255]];
+    const edges = [[0,1],[1,2],[0,3],[0,4],[1,4],[1,5],[2,5],[2,6],[3,4],[4,5],[5,6],[3,7],[4,7],[4,8],[5,8],[5,9],[6,9],[7,8],[8,9],[7,10],[8,10],[9,10]];
+    [[0,0,1,1],[1440,0,-1,1],[0,900,1,-1],[1440,900,-1,-1]].forEach(([ox,oy,sx,sy]) => {
+      const m = pt => [ox + sx * pt[0], oy + sy * pt[1]];
+      edges.forEach(([a,b]) => { const [x1,y1]=m(pts[a]),[x2,y2]=m(pts[b]); $("meshes").innerHTML += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; });
+      pts.forEach((p,i) => { const [x,y]=m(p), gold=i%2===0; $("meshes").innerHTML += `<circle cx="${x}" cy="${y}" r="${gold?5:4}" fill="${gold?'#F5A524':'#0B2545'}" ${gold?'filter="url(#glow)"':''}/>`; });
+    });
+    [[165,450,1],[1275,450,-1]].forEach(([cx,cy,s]) => {
+      $("globes").innerHTML += `<g transform="translate(${cx},${cy}) scale(${s},1)" fill="none">
+        <circle r="108" stroke="#13A8A8" stroke-width="1.2" stroke-dasharray="140 50"/><circle r="86" fill="#EBF2F8" stroke="#2D5A88" stroke-width="1.6"/>
+        <ellipse rx="56" ry="86" stroke="#2D5A88" stroke-width="1.1"/><ellipse rx="26" ry="86" stroke="#2D5A88" stroke-width="1.1"/>
+        <path d="M-86 0H86M-78-36H78M-78 36H78M-56-64H56M-56 64H56" stroke="#2D5A88" stroke-width="1.1"/>
+        <path d="M-48-52c16-12 36-8 42 8s-12 24-6 38 22 22 10 42-28 16-32-4-20-26-18-48 4-24 4-36zM32-38c14-6 34 4 38 22s-10 34-24 32-20-18-16-32 2-18 2-22z" fill="#3B6998" opacity=".88"/>
+        <path d="M62-62l18-18M76-46l22-14M84-26l24-8M-28 84v24h-14M0 86v30M28 84v24h14" stroke="#2D5A88" stroke-width="1.6"/>
+        <circle cx="82" cy="-82" r="3.5" fill="#0B2545"/><circle cx="100" cy="-61" r="3.5" fill="#0B2545"/><circle cx="110" cy="-35" r="3.5" fill="#0B2545"/>
+        <circle cx="122" cy="0" r="5" fill="#F5A524" filter="url(#glow)"/><circle cx="-122" cy="0" r="4.5" fill="#13A8A8"/>
+        <circle cx="88" cy="-88" r="11" stroke="#13A8A8" stroke-width="1.2"/><circle cx="88" cy="-88" r="4.5" fill="#5D8AA8"/>
+        <circle cx="88" cy="88" r="11" stroke="#13A8A8" stroke-width="1.2"/><circle cx="88" cy="88" r="4.5" fill="#5D8AA8"/>
+      </g>`;
+    });
 
-    let pathLength = 0;
-    let currentLen = 0;
-    let targetLen = 0;
-    let rafId = null;
-    let lastTime = 0;
-    let cornerTriggers = [];
+    let cur = 0, tgt = 0, raf = 0, last = 0, mx = 0, my = 0, cards = [], dots = [];
+    // Wave function in world units u (where u = 0 at top, u = 1 at Page 01 right peak, u = 2 at Page 02 left peak...)
+    // Half-integer u (0.5, 1.5, 2.5...) crosses center (0); integer u (1, 2, 3...) hits alternating +1 (right) and -1 (left) peaks
+    const waveX = u => u <= 0 ? 0 : -Math.cos(Math.PI * u) * Math.min(1, u * 1.4);
 
-    function buildCurlyPath() {
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const vh = window.innerHeight;
-      const totalSections = milestoneContent.length;
-
-      // One corner per full viewport page (100vh spacing between consecutive corners)
-      const halfWave = vh * 0.5;
-      const handleY = halfWave * 0.55;
-      const startY = 80;
-      const totalHeight = vh * (totalSections + 1);
-
-      document.body.style.height = `${totalHeight}px`;
-      svg.setAttribute("viewBox", `0 0 ${vw} ${totalHeight}`);
-
-      const centerX = vw * 0.5;
-      const amplitude = vw * 0.34;
-      const peaks = [];
-
-      // First segment curves from top-center (80px) to the first corner at 1.0 * vh
-      let y = startY;
-      let dir = 1;
-      const firstPeakY = vh;
-      const firstPeakX = centerX + dir * amplitude;
-      const firstHandle = (firstPeakY - startY) * 0.55;
-
-      let d = `M ${centerX} ${startY} C ${centerX} ${startY + firstHandle}, ${firstPeakX} ${firstPeakY - firstHandle}, ${firstPeakX} ${firstPeakY}`;
-      peaks.push({ x: firstPeakX, y: firstPeakY, dir });
-      y = firstPeakY;
-
-      // Each subsequent corner sits exactly 1 full viewport (100vh) lower on alternating sides
-      for (let i = 1; i < totalSections; i++) {
-        const crossY = y + halfWave;
-        d += ` C ${centerX + dir * amplitude} ${y + handleY}, ${centerX} ${crossY - handleY}, ${centerX} ${crossY}`;
-        y = crossY;
-        dir *= -1;
-
-        const peakY = y + halfWave;
-        const peakX = centerX + dir * amplitude;
-        d += ` C ${centerX} ${y + handleY}, ${peakX} ${peakY - handleY}, ${peakX} ${peakY}`;
-        peaks.push({ x: peakX, y: peakY, dir });
-        y = peakY;
-      }
-
-      // Final tail returns smoothly back to centerX after the last corner
-      const endY = y + halfWave;
-      d += ` C ${centerX + dir * amplitude} ${y + handleY}, ${centerX} ${endY - handleY}, ${centerX} ${endY}`;
-
-      trailPath.setAttribute("d", d);
-      maskStroke.setAttribute("d", d);
-      pathLength = trailPath.getTotalLength();
-
-      buildCornerMilestones(peaks, vw, vh);
+    function build() {
+      const vw = document.documentElement.clientWidth, vh = innerHeight, pages = DATA.length + 1;
+      document.body.style.height = (vh * pages) + "px";
+      svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+      nodes.querySelectorAll(".milestone").forEach(e => e.remove()); rail.innerHTML = "";
+      cards = DATA.map(([tag, title, body], i) => {
+        const el = document.createElement("article");
+        el.className = `milestone ${i % 2 === 0 ? "right" : "left"}`;
+        el.innerHTML = `<span>${tag}</span><h2>${title}</h2><p>${body}</p>`;
+        nodes.appendChild(el); return el;
+      });
+      dots = Array.from({ length: pages }, (_, i) => {
+        const b = document.createElement("button"); b.title = i ? DATA[i - 1][0] : "00 • Overview";
+        b.onclick = () => scrollTo({ top: i * vh, behavior: "smooth" }); rail.appendChild(b); return b;
+      });
       onScroll();
     }
+    function render(p) {
+      const vw = document.documentElement.clientWidth, vh = innerHeight, mob = vw < 720;
+      const maxS = Math.max(1, document.body.scrollHeight - vh), sp = scrollY / maxS;
+      pxB.style.transform = `translate3d(${mx * 3}px, ${my * 2 - sp * 12}px, 0)`;
+      pxF.style.transform = `translate3d(${mx * 7}px, ${my * 5 - sp * 28}px, 0)`;
 
-    function buildCornerMilestones(peaks, vw, vh) {
-      milestonesLayer.innerHTML = "";
-      cornerTriggers = [];
+      const vis = p > 0.01;
+      trail.setAttribute("visibility", vis ? "visible" : "hidden");
+      let active = -1;
 
-      const cardWidth = Math.min(360, vw * 0.38);
-      const horizontalInset = Math.max(44, vw * 0.055);
+      if (vis) {
+        const cx = vw * .5, amp = vw * (mob ? .26 : .34);
+        // Head descends smoothly from top (8% vh) to dead-center (50% vh) during first scroll, then stays locked at 50% vh
+        const headY = vh * (.08 + .42 * Math.min(1, p));
+        const tailSpan = Math.min(p, .68); // visible body length in page units
+        const tailY = headY - tailSpan * vh * .62;
 
-      peaks.forEach((peak, idx) => {
-        const item = milestoneContent[idx];
-        const el = document.createElement("article");
-        el.className = `corner-milestone ${peak.dir > 0 ? "left-side" : "right-side"}`;
-        el.innerHTML = `
-          <span class="milestone-tag">${item.tag}</span>
-          <h2>${item.title}</h2>
-          <p>${item.body}</p>
-        `;
-
-        // Pull text further inward inside the wide curve hollow so it never touches the dashed arc
-        let leftPos;
-        if (peak.dir > 0) {
-          leftPos = Math.max(24, peak.x - cardWidth - horizontalInset);
-        } else {
-          leftPos = Math.min(vw - cardWidth - 24, peak.x + horizontalInset);
+        const N = 40;
+        let d = "";
+        for (let i = 0; i <= N; i++) {
+          const frac = i / N; // 0 = fading tail, 1 = leading head at screen center
+          const u = p - (1 - frac) * tailSpan;
+          const x = cx + amp * waveX(u);
+          const y = tailY + frac * (headY - tailY);
+          d += (i === 0 ? "M" : "L") + `${x.toFixed(1)} ${y.toFixed(1)} `;
         }
+        trail.setAttribute("d", d);
+        trail.setAttribute("stroke-dashoffset", (-p * vh * .45).toFixed(1));
+        tgrad.setAttribute("y1", tailY);
+        tgrad.setAttribute("y2", headY);
 
-        el.style.left = `${leftPos}px`;
-        el.style.top = `${peak.y - 54}px`;
-        milestonesLayer.appendChild(el);
-
-        cornerTriggers.push({
-          triggerLen: findLengthAtY(peak.y),
-          peakY: peak.y,
-          vh,
-          el
-        });
-      });
-    }
-
-    function findLengthAtY(targetY) {
-      let low = 0;
-      let high = pathLength;
-      for (let i = 0; i < 26; i++) {
-        const mid = (low + high) * 0.5;
-        const pt = trailPath.getPointAtLength(mid);
-        if (pt.y < targetY) {
-          low = mid;
-        } else {
-          high = mid;
-        }
-      }
-      return (low + high) * 0.5;
-    }
-
-    function updateCornerVisibility(headLen) {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-
-      for (let i = 0; i < cornerTriggers.length; i++) {
-        const item = cornerTriggers[i];
-        const reached = headLen >= item.triggerLen - 60;
-        const aboveViewport = item.peakY < scrollTop + 40;
-        const shouldShow = reached && !aboveViewport && scrollTop > 0;
-        item.el.classList.toggle("is-visible", shouldShow);
-      }
-    }
-
-    function renderSnake(headLen) {
-      if (!pathLength) return;
-
-      if (headLen <= 1) {
-        trailPath.setAttribute("visibility", "hidden");
-        updateCornerVisibility(0);
-        return;
+        // Trigger milestone when head reaches each page's corner apex (p near 1, 2, 3...)
+        const idx = Math.round(p) - 1;
+        if (idx >= 0 && idx < cards.length && Math.abs(p - (idx + 1)) < 0.34) active = idx;
       }
 
-      trailPath.setAttribute("visibility", "visible");
-
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const vh = window.innerHeight;
-      const headPt = trailPath.getPointAtLength(headLen);
-
-      const revealStartY = Math.max(0, scrollTop - vh * 0.35);
-      const revealStartLen = findLengthAtY(revealStartY);
-      const visibleLen = Math.max(0, headLen - revealStartLen);
-
-      maskStroke.style.strokeDasharray = `${visibleLen} ${pathLength}`;
-      maskStroke.style.strokeDashoffset = `${-revealStartLen}`;
-
-      const fadeTopY = scrollTop;
-      const fadeSolidY = Math.max(fadeTopY + 1, headPt.y - vh * 0.08);
-
-      fadeGrad.setAttribute("x1", "0");
-      fadeGrad.setAttribute("y1", fadeTopY);
-      fadeGrad.setAttribute("x2", "0");
-      fadeGrad.setAttribute("y2", fadeSolidY);
-
-      updateCornerVisibility(headLen);
+      hero.classList.toggle("hide", p > 0.22);
+      cards.forEach((el, i) => el.classList.toggle("show", i === active));
+      const page = Math.min(DATA.length, Math.max(0, Math.round(p)));
+      dots.forEach((d, i) => d.classList.toggle("on", i === page));
+      hud.textContent = `${String(page).padStart(2, "0")} / ${String(DATA.length).padStart(2, "0")}`;
     }
-
-    function animate(now) {
-      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
-      lastTime = now;
-
-      const diff = targetLen - currentLen;
-      if (Math.abs(diff) < 0.5) {
-        currentLen = targetLen;
-        renderSnake(currentLen);
-        rafId = null;
-        lastTime = 0;
-        return;
-      }
-
-      const blend = 1 - Math.exp(-10 * dt);
-      currentLen += diff * blend;
-      renderSnake(currentLen);
-      rafId = requestAnimationFrame(animate);
+    function tick(now) {
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
+      if (Math.abs(tgt - cur) < .001) { render(cur = tgt); raf = last = 0; return; }
+      render(cur += (tgt - cur) * (1 - Math.exp(-10 * dt))); raf = requestAnimationFrame(tick);
     }
-
     function onScroll() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      if (scrollTop <= 0) {
-        targetLen = 0;
-      } else {
-        const vh = window.innerHeight;
-        const targetY = 80 + scrollTop + Math.min(scrollTop, vh * 0.5 - 80);
-        targetLen = findLengthAtY(targetY);
-      }
-
-      if (!rafId) {
-        lastTime = 0;
-        rafId = requestAnimationFrame(animate);
-      }
+      tgt = scrollY / Math.max(1, innerHeight);
+      if (!raf) raf = requestAnimationFrame(tick);
     }
-
-    window.addEventListener("resize", buildCurlyPath, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    buildCurlyPath();
+    addEventListener("pointermove", e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; if (!raf) render(cur); }, { passive: true });
+    addEventListener("resize", build, { passive: true }); addEventListener("scroll", onScroll, { passive: true }); build();
   </script>
 </body>
 </html>
