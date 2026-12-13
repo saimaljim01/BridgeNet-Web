@@ -28,6 +28,11 @@
     .milestone h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.2; color: var(--primary); margin-bottom: .65rem; }
     .milestone h2 b { color: var(--accent); }
     .milestone p { font-size: clamp(.92rem, 1.12vw, 1.06rem); line-height: 1.65; }
+    .step-side-fig { position: fixed; left: 16px; top: 50%; width: min(500px, 34vw); height: min(56vh, 390px); opacity: 0; transform: translateY(calc(-50% + 14px)); transition: opacity .45s ease, transform .45s ease; pointer-events: none; z-index: 3; }
+    .step-side-fig.show { opacity: 1; transform: translateY(-50%); }
+    .step-side-box { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 1.05rem 1.15rem; background: #FFFFFF; border: 2px solid #0B2545; border-radius: 14px; box-shadow: 0 18px 38px rgba(11,37,69,.22), 0 0 0 4px rgba(19,168,168,.16); }
+    .step-side-box svg { width: 100%; flex: 1 1 auto; min-height: 0; display: block; }
+    .step-side-box figcaption { margin-top: .6rem; font: 700 .74rem ui-monospace, monospace; letter-spacing: .04em; color: var(--primary); line-height: 1.4; }
     .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 4; }
     .rail button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: rgba(11,37,69,.22); cursor: pointer; transition: all .35s ease; padding: 0; }
     .rail button.on { height: 24px; background: var(--secondary); }
@@ -54,7 +59,7 @@
       </g>
       <g stroke="#F5A524" stroke-width="1.6" opacity=".8"><path d="M440 130H530M910 130H1000M440 770H530M910 770H1000"/></g>
       <g fill="#7EA3C2" opacity=".45">
-        <path d="M325 162c18-16 48-24 72-18-14 14-42 24-72 18zM1115 162c-18-16-48-24-72-18 14 14 42 24 72 18zM325 738c18 16 48 24 72 18-14 14-42-24-72-18zM1115 738c-18 16-48 24-72 18 14-14 42-24 72-18z"/>
+        <path d="M325 162c18-16 48-24 72-18-14 14-42 24-72 18zM1115 162c-18-16-48-24-72-18 14 14 42 24 72 18zM325 738c18 16 48 24 72 18-14-14-42-24-72-18zM1115 738c-18 16-48 24-72 18 14-14 42-24 72-18z"/>
       </g>
     </svg>
     <svg class="env-layer" id="px-front" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -66,11 +71,11 @@
     <defs>
       <linearGradient id="tgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
         <stop offset="0%" stop-color="#1F2A37" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#1F2A37" stop-opacity=".06"/>
-        <stop offset="100%" stop-color="#1F2A37" stop-opacity=".14"/>
+        <stop offset="50%" stop-color="#1F2A37" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#1F2A37" stop-opacity=".48"/>
       </linearGradient>
     </defs>
-    <path id="trail" fill="none" stroke="url(#tgrad)" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="butt" visibility="hidden"/>
+    <path id="trail" fill="none" stroke="url(#tgrad)" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="butt" visibility="hidden"/>
   </svg></div>
   <div class="stage" id="nodes">
     <header class="hero" id="hero">
@@ -84,7 +89,8 @@
   <div class="hud" id="hud">00 / 10</div>
   <script>
     const DATA = [
-      ["01 • Last-Mile Gap", "2.6 Billion Offline", "Extending a single satellite or 4G/5G backhaul across dispersed rural settlements without on-site IT staff."],
+      ["Step 01 • Upstream & Site Access", "Secure the Government-Backed Upstream Line &amp; Site Access", "Engage agencies and community coordinators—such as JENDELA connectivity initiatives, MCMC, or JAKOA (for Orang Asli settlements in Malaysia)—plus local village leaders (Tok Batin / committee) for right-of-way, pole/rooftop access, and a community hub/PoP."],
+      ["Part 1.1 • Backhaul & Off-Grid Power", "Upstream Line &amp; Solar Power", "Bring in a fibre drop/cable, 4G/5G CPE terminal, or LEO satellite dish/router handoff alongside a solar-charged 12 V LiFePO4 battery + MPPT power setup."],
       ["02 • Node Economics", "<b>~RM150</b> Per Node", "Built on COTS Raspberry Pi 5 and ESP32 hardware—one-third the cost of conventional enterprise controllers."],
       ["03 • Layer 2 Bridge", "Zero Double-NAT", "OpenWrt access points run in pure Layer 2 bridge mode with ap_isolate=1 to preserve per-client visibility."],
       ["04 • Zero-App Portal", "RFC 8910 Onboarding", "DHCP Option 114 and dnsmasq redirect Android, iOS, and Windows clients automatically in under 3.8 s."],
