@@ -63,9 +63,12 @@ section{position:relative}
 
 /* ---------- Hero ---------- */
 .hero{height:360vh;background:var(--night)}
-.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--hero-fg:#10222C;--sky-top:#BFDCE0;--sky-bot:#F8EBD2}
+.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--hero-fg:#F7FCFB;--sky-top:#BFDCE0;--sky-bot:#F8EBD2}
 .sky{position:absolute;inset:0;background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-bot) 78%)}
-.scene{position:absolute;left:50%;bottom:0}
+.scene{position:absolute;left:50%;bottom:0;filter:blur(7px);transition:filter .55s var(--ease)}
+.hero-pin.is-scrolled .scene{filter:blur(0)}
+.hero-pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(6,24,43,.46) 0%,rgba(6,24,43,.24) 48%,rgba(6,24,43,.08) 100%);opacity:1;transition:opacity .55s var(--ease);z-index:1}
+.hero-pin.is-scrolled::after{opacity:0}
 .layer{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 88%;will-change:transform}
 .f-far{fill:var(--far)} .f-mid{fill:var(--mid)} .f-land{fill:var(--land)} .f-land2{fill:var(--land2)} .f-front{fill:var(--front)}
 .house .body{fill:var(--wood)} .house .roof{fill:var(--roof)} .house .post,.house .floor{fill:var(--wood-dark)}
@@ -88,20 +91,20 @@ section{position:relative}
 @keyframes drift{to{transform:translateX(220px)}}
 @keyframes tw{50%{opacity:.25}}
 @keyframes ff{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-22px)}66%{transform:translate(-14px,-10px)}}
-.hero-copy{position:absolute;left:var(--pad);right:var(--pad);color:var(--hero-fg);will-change:transform,opacity}
+.hero-copy{position:absolute;left:var(--pad);right:var(--pad);color:var(--hero-fg);text-shadow:0 2px 18px rgba(4,18,26,.42);z-index:2;will-change:transform,opacity}
 .hero-a{top:clamp(5.4rem,17svh,9.5rem);max-width:56rem}
 .hero-a h1{font-size:clamp(2.7rem,6.6vw,6.6rem);font-weight:650;line-height:.98;max-width:13ch}
-.hero-a p{margin-top:1.4rem;max-width:34rem;font-size:clamp(1.02rem,1.3vw,1.2rem);opacity:.86}
+.hero-a p{margin-top:1.4rem;max-width:34rem;font-size:clamp(1.02rem,1.3vw,1.2rem);opacity:.94}
 .hero-a .row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 .hero-b{top:clamp(6rem,22svh,12rem);text-align:center;opacity:0;pointer-events:none}
 .hero-b h2{font-size:clamp(2.1rem,5vw,4.8rem);max-width:16ch;margin-inline:auto}
-.hero-b p{margin:1.1rem auto 0;max-width:30rem;opacity:.85}
-.counter{position:absolute;left:var(--pad);bottom:clamp(1.25rem,5vh,2.8rem);display:flex;align-items:baseline;gap:.8rem;color:var(--hero-fg);z-index:3}
+.hero-b p{margin:1.1rem auto 0;max-width:30rem;opacity:.92}
+.counter{position:absolute;left:var(--pad);bottom:clamp(1.25rem,5vh,2.8rem);display:flex;align-items:baseline;gap:.8rem;color:var(--hero-fg);text-shadow:0 2px 14px rgba(4,18,26,.4);z-index:3}
 .counter .big{font:650 clamp(3rem,7vw,6rem)/.9 var(--display);font-stretch:80%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:inline-block}
 .counter .big.bump{animation:bump .6s var(--ease)}
-.counter .lbl{font-weight:500;font-size:1.02rem;max-width:9rem;line-height:1.25;opacity:.9}
+.counter .lbl{font-weight:500;font-size:1.02rem;max-width:9rem;line-height:1.25;opacity:.94}
 @keyframes bump{0%{transform:translateY(.18em);opacity:.3}100%{transform:none;opacity:1}}
-.cue{position:absolute;right:var(--pad);bottom:clamp(1.25rem,5vh,2.8rem);display:flex;flex-direction:column;align-items:center;gap:.7rem;color:var(--hero-fg);font-size:.92rem;font-weight:500;z-index:3}
+.cue{position:absolute;right:var(--pad);bottom:clamp(1.25rem,5vh,2.8rem);display:flex;flex-direction:column;align-items:center;gap:.7rem;color:var(--hero-fg);text-shadow:0 2px 14px rgba(4,18,26,.4);font-size:.92rem;font-weight:500;z-index:3}
 .cue i{display:block;width:2px;height:54px;background:linear-gradient(currentColor,transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
@@ -655,11 +658,21 @@ lkBack.forEach(p=>{p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1
 const T=[...Array(8)].map((_,i)=>.28+i*.062);   // time each home lights
 const copyA=$('#copyA'),copyB=$('#copyB'),cue=$('#cue'),cnum=$('#cnum');
 const sunG=$('#sunG'),moonG=$('#moonG'),starsG=$('#stars'),farLights=$('#farLights'),fireflies=$('#fireflies');
-let lastCount=-1;
+let lastCount=-1,scrollStartAt=null,heroActivePrev=false;
+const SCROLL_DELAY=500;
 
 function updateHero(t){
   const span=Math.max(1,M.heroH-S.vh);
-  const h=clamp((S.y-M.heroTop)/span);
+  const rawH=clamp((S.y-M.heroTop)/span);
+  const hasScrolled=scrollY>4||rawH>.001;
+  pin.classList.toggle('is-scrolled',hasScrolled);
+  if(hasScrolled){
+    if(!heroActivePrev){scrollStartAt=t;heroActivePrev=true}
+  }else{
+    scrollStartAt=null;heroActivePrev=false;
+  }
+  const waitRatio=scrollStartAt===null?0:clamp((t-scrollStartAt)/SCROLL_DELAY);
+  const h=hasScrolled?lerp(0,rawH,ease(waitRatio)):0;
   // colours
   const st=pin.style;
   st.setProperty('--sky-top',rgb(pal('skyTop',h)));st.setProperty('--sky-bot',rgb(pal('skyBot',h)));
@@ -668,7 +681,7 @@ function updateHero(t){
   st.setProperty('--wood',rgb(pal('wood',h)));st.setProperty('--wood-dark',rgb(pal('woodDark',h)));st.setProperty('--roof',rgb(pal('roof',h)));
   st.setProperty('--haze',rgb(pal('haze',h)));st.setProperty('--cloud',rgb(pal('cloud',h)));
   st.setProperty('--cloud-o',(.85-.6*ramp(h,.55,1)).toFixed(2));
-  st.setProperty('--hero-fg',rgb(mixA(hex('#10222C'),hex('#F2FAF9'),ease(ramp(h,.32,.55)))));
+  st.setProperty('--hero-fg',rgb(mixA(hex('#F7FCFB'),hex('#F2FAF9'),ease(ramp(h,.32,.55)))));
   // orbs
   sunG.setAttribute('transform',`translate(0 ${lerp(300,540,ease(ramp(h,0,.6))).toFixed(0)})`);
   sunG.setAttribute('opacity',(1-ramp(h,.42,.62)).toFixed(2));
