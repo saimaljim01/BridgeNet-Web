@@ -124,7 +124,7 @@
       </g>`;
     });
 
-    let cur = 0, tgt = 0, raf = 0, last = 0, mx = 0, my = 0, cards = [], dots = [], step1Fig = null, step2Fig = null, step3Fig = null;
+    let cur = 0, tgt = 0, raf = 0, last = 0, mx = 0, my = 0, cards = [], dots = [], step1Fig = null, step2Fig = null, step3Fig = null, step4Fig = null, step5Fig = null, step6Fig = null, step7Fig = null, step8Fig = null, step9Fig = null, step10Fig = null;
     // Wave function in world units u (where u = 0 at top, u = 1 at Page 01 right peak, u = 2 at Page 02 left peak...)
     // Half-integer u (0.5, 1.5, 2.5...) crosses center (0); integer u (1, 2, 3...) hits alternating +1 (right) and -1 (left) peaks
     const waveX = u => u <= 0 ? 0 : -Math.cos(Math.PI * u) * Math.min(1, u * 1.4);
@@ -152,6 +152,34 @@
       step3Fig.className = "step-side-fig left-side";
       step3Fig.innerHTML = `<div class="step-side-box"><img src="step3.webp" alt="Raspberry Pi 5 edge gateway with NVMe storage and Layer 2 trunk diagram" /><figcaption>Step 3 — Raspberry Pi 5 Edge Gateway</figcaption></div>`;
       nodes.appendChild(step3Fig);
+      step4Fig = document.createElement("figure");
+      step4Fig.className = "step-side-fig right-side";
+      step4Fig.innerHTML = `<div class="step-side-box"><img src="step4.webp" alt="Captive portal policy enforcement and local caching diagram" /><figcaption>Step 4 — Policy Control &amp; Local Cache</figcaption></div>`;
+      nodes.appendChild(step4Fig);
+      step5Fig = document.createElement("figure");
+      step5Fig.className = "step-side-fig left-side";
+      step5Fig.innerHTML = `<div class="step-side-box"><img src="step5.webp" alt="sch_cake per-host bandwidth fairness and low-latency shaping diagram" /><figcaption>Step 5 — sch_cake Fair Shaping</figcaption></div>`;
+      nodes.appendChild(step5Fig);
+      step6Fig = document.createElement("figure");
+      step6Fig.className = "step-side-fig right-side";
+      step6Fig.innerHTML = `<div class="step-side-box"><img src="step6.webp" alt="NVMe offline vault and SHA-256 integrity hashing diagram" /><figcaption>Step 6 — NVMe Vault &amp; SHA-256 Hashing</figcaption></div>`;
+      nodes.appendChild(step6Fig);
+      step7Fig = document.createElement("figure");
+      step7Fig.className = "step-side-fig left-side";
+      step7Fig.innerHTML = `<div class="step-side-box"><img src="step7.webp" alt="Apache Bench load testing, credential tarpit slowdown, and htop telemetry diagram" /><figcaption>Step 7 — Bench &amp; Thermal Stress Tests</figcaption></div>`;
+      nodes.appendChild(step7Fig);
+      step8Fig = document.createElement("figure");
+      step8Fig.className = "step-side-fig right-side";
+      step8Fig.innerHTML = `<div class="step-side-box"><img src="step8.webp" alt="Bridge-mode OpenWrt access points with client isolation and 5 GHz directional links diagram" /><figcaption>Step 8 — Bridge OpenWrt &amp; 5 GHz Links</figcaption></div>`;
+      nodes.appendChild(step8Fig);
+      step9Fig = document.createElement("figure");
+      step9Fig.className = "step-side-fig left-side";
+      step9Fig.innerHTML = `<div class="step-side-box"><img src="step9.webp" alt="Low-cost ESP32 Wi-Fi relay nodes with two-hop ceiling diagram" /><figcaption>Step 9 — ESP32 Relays (~RM150 Target)</figcaption></div>`;
+      nodes.appendChild(step9Fig);
+      step10Fig = document.createElement("figure");
+      step10Fig.className = "step-side-fig right-side";
+      step10Fig.innerHTML = `<div class="step-side-box"><img src="step10.webp" alt="Field RSSI, throughput, ping, and node uptime telemetry diagram" /><figcaption>Step 10 — Field &amp; Uptime Telemetry</figcaption></div>`;
+      nodes.appendChild(step10Fig);
       dots = Array.from({ length: pages }, (_, i) => {
         const b = document.createElement("button"); b.title = i === 0 ? "00 • Overview" : i <= DATA.length ? DATA[i - 1][0] : "End";
         b.onclick = () => scrollTo({ top: i * vh, behavior: "smooth" }); rail.appendChild(b); return b;
@@ -198,6 +226,13 @@
       if (step1Fig) step1Fig.classList.toggle("show", active === 0);
       if (step2Fig) step2Fig.classList.toggle("show", active === 1);
       if (step3Fig) step3Fig.classList.toggle("show", active === 2);
+      if (step4Fig) step4Fig.classList.toggle("show", active === 3);
+      if (step5Fig) step5Fig.classList.toggle("show", active === 4);
+      if (step6Fig) step6Fig.classList.toggle("show", active === 5);
+      if (step7Fig) step7Fig.classList.toggle("show", active === 6);
+      if (step8Fig) step8Fig.classList.toggle("show", active === 7);
+      if (step9Fig) step9Fig.classList.toggle("show", active === 8);
+      if (step10Fig) step10Fig.classList.toggle("show", active === 9);
       const page = Math.min(DATA.length + 1, Math.max(0, Math.round(p)));
       dots.forEach((d, i) => d.classList.toggle("on", i === page));
       hud.textContent = page > DATA.length ? "END • 10" : `${String(page).padStart(2, "0")} / ${String(DATA.length).padStart(2, "0")}`;
