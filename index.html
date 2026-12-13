@@ -14,10 +14,10 @@
 <style>
 /* ---------- Tokens ---------- */
 :root{
-  --night:#06182B; --navy:#0B2545; --canopy:#0E3A3B;
-  --paper:#F4F8F7; --mist:#E3EEEC;
-  --signal:#13A8A8; --signal-ink:#0A7377; --signal-lite:#5ED6D3; --lantern:#F5A524;
-  --ink:#10222C; --ink-soft:#44585F; --on-dark:#EAF4F3; --on-dark-soft:rgba(234,244,243,.72);
+  --night:#12101A; --navy:#1D192B; --canopy:#2A223D;
+  --paper:#FAF6F0; --mist:#EFE8DD;
+  --signal:#C85A32; --signal-ink:#9E3F1E; --signal-lite:#E8885A; --lantern:#2E8B78;
+  --ink:#191624; --ink-soft:#4D475E; --on-dark:#FAF6F0; --on-dark-soft:rgba(250,246,240,.74);
   --ease:cubic-bezier(.22,1,.36,1);
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
@@ -188,21 +188,25 @@ section{position:relative}
 .j-sticky{position:sticky;top:0;order:2;align-self:start;height:100vh;height:100svh;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:clamp(1rem,2vw,1.8rem)}
 .route{height:min(66svh,580px);width:128px;flex:none;overflow:visible}
 .route .trunk-rail{fill:none;stroke:rgba(11,37,69,.14);stroke-width:2;stroke-linecap:round}
-.route .gate-halo{fill:rgba(245,165,36,.16);stroke:rgba(245,165,36,.55);stroke-width:1.5;animation:gatePulse 2.4s ease-in-out infinite}
-@keyframes gatePulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.22);opacity:.35}}
-.route .gate-core{fill:var(--lantern);stroke:var(--navy);stroke-width:2.2}
-.route .gate-pin{fill:var(--navy)}
-.route .branch{fill:none;stroke:rgba(11,37,69,.15);stroke-width:2;stroke-linecap:round;transition:stroke .45s var(--ease),opacity .45s var(--ease)}
-.route .branch.lit{stroke:rgba(10,115,119,.45)}
-.route .branch.act{stroke:var(--lantern);stroke-width:2.6}
-.route .prog{fill:none;stroke:var(--signal-ink);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(19,168,168,.35))}
-.route .nd-ring{fill:none;stroke:rgba(11,37,69,.16);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .4s,stroke .4s}
-.route .nd-ring.lit{opacity:.75;stroke:rgba(10,115,119,.4)}
-.route .nd-ring.act{opacity:1;stroke:var(--lantern);stroke-width:2}
-.route .nd{fill:var(--paper);stroke:rgba(16,34,44,.32);stroke-width:2.2;transition:fill .45s,stroke .45s,r .45s var(--ease)}
-.route .nd.done{fill:var(--signal-ink);stroke:var(--signal-ink)}
-.route .nd.act{fill:var(--lantern);stroke:var(--navy);stroke-width:2.4;r:8.5}
-.route .dot{fill:#FFFFFF;stroke:var(--signal-ink);stroke-width:2.8;filter:drop-shadow(0 0 7px rgba(19,168,168,.8))}
+.route .gate-node{fill:var(--lantern);stroke:var(--navy);stroke-width:2}
+.route .branch{fill:none;stroke:rgba(29,25,43,.16);stroke-width:2;stroke-dasharray:5 4;stroke-linecap:round;transition:stroke .45s var(--ease),opacity .45s var(--ease)}
+.route .branch.lit{stroke:rgba(46,139,120,.55);stroke-dasharray:none}
+.route .branch.act{stroke:var(--signal);stroke-width:2.6;stroke-dasharray:none}
+.route .prog{fill:none;stroke:var(--signal);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(200,90,50,.32))}
+.route .nd-ring{fill:none;stroke:rgba(29,25,43,.18);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .4s,stroke .4s}
+.route .nd-ring.lit{opacity:.75;stroke:rgba(46,139,120,.45)}
+.route .nd-ring.act{opacity:1;stroke:var(--signal);stroke-width:2}
+.route .nd{fill:var(--paper);stroke:rgba(25,22,36,.34);stroke-width:2.2;transition:fill .45s,stroke .45s}
+.route .nd.done{fill:var(--lantern);stroke:var(--lantern)}
+.route .nd.act{fill:var(--signal);stroke:var(--navy);stroke-width:2.4}
+.route .spur-pulse{fill:var(--lantern);stroke:var(--navy);stroke-width:1.4;opacity:0;pointer-events:none}
+.route .spur.lit .spur-pulse{opacity:.88;animation:spurPulse 1.6s ease-in-out infinite}
+.route .spur.act .spur-pulse{opacity:1;fill:var(--signal);animation:spurPulse 1.05s ease-in-out infinite}
+@keyframes spurPulse{
+  0%,100%{transform:translate(0,0) scale(.85)}
+  50%{transform:translate(calc(var(--dx,0) * .72),calc(var(--dy,0) * .72)) scale(1.18)}
+}
+.route .dot{fill:var(--lantern);stroke:var(--navy);stroke-width:2;filter:drop-shadow(0 0 5px rgba(46,139,120,.45))}
 .readout{min-width:0}
 .ro-n{display:flex;align-items:baseline;gap:.8rem}
 .ro-n .n{font:650 clamp(3.2rem,5.6vw,5.4rem)/.85 var(--display);font-stretch:78%;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block}
@@ -1316,31 +1320,44 @@ STEPS.forEach((s,i)=>{
   const img=$('img',a),fig=$('.shot',a);img.addEventListener('error',()=>fig.classList.add('is-missing'));
   s.el=a;s.frame=$('.shot-frame',a);s.img_=img;
 });
-// route: transistor-like signal expansion along the 10-step spine
+// route: stepped bus-bar spine with diamond nodes & twin-bar pulse head
 const route=$('#route');
 route.setAttribute('viewBox','0 0 128 860');
-const gateX=64,gateY=832;
+const gateX=68,gateY=832;
 const pts=STEPS.map((_,i)=>{
-  const y=760-i*74;
+  const y=48+i*74;
   const dir=i%2===0?-1:1;
-  const x=gateX+dir*(22+(i%3)*6);
-  return {x,y,dir,tx:gateX+dir*6,ty:y+24};
+  const x=gateX+dir*(20+(i%3)*6);
+  const elbowY=y-18;
+  return {x,y,dir,elbowY};
 });
-let rd=`M${gateX} ${gateY-10}L${gateX} ${pts[0].ty}`;
-pts.forEach((p,i)=>{
-  rd+=`C${gateX} ${p.ty-14} ${p.tx} ${p.y+16} ${p.x} ${p.y}`;
-  if(i<pts.length-1){
-    const nxt=pts[i+1];
-    rd+=`L${p.tx} ${p.ty}L${gateX} ${nxt.ty}`;
-  }
+let rd=`M${gateX} 18`;
+pts.forEach((p)=>{
+  rd+=`L${gateX} ${p.elbowY}L${p.x} ${p.y}`;
 });
 const spurSvg=pts.map((p,i)=>{
-  const sx=p.x+p.dir*18,sy=p.y-10;
-  return `<g class="spur" data-i="${i}"><path class="branch" d="M${p.x} ${p.y}L${sx} ${sy}"/><circle class="nd-ring" cx="${p.x}" cy="${p.y}" r="11"/><circle class="nd" cx="${p.x}" cy="${p.y}" r="6"/><circle cx="${sx}" cy="${sy}" r="2.3" fill="rgba(10,115,119,.45)"/></g>`;
+  const dx=p.dir*18,dy=8,sx=p.x+dx,sy=p.y+dy;
+  const dia=`${p.x},0 ${p.x+6.5},6.5 ${p.x},13 ${p.x-6.5},6.5`.replace(/,0/g,`,${p.y-6.5}`).replace(/6\.5/g,(_,idx)=>idx===1?`${p.x+6.5}`:idx===2?`${p.y}`:idx===3?`${p.y+6.5}`:`${p.x-6.5}`);
+  return `<g class="spur" data-i="${i}" style="--dx:${dx}px;--dy:${dy}px"><path class="branch" d="M${p.x} ${p.y}L${sx} ${sy}"/><rect class="nd-ring" x="${p.x-10}" y="${p.y-10}" width="20" height="20" rx="4"/><polygon class="nd" points="${p.x},${p.y-6.5} ${p.x+6.5},${p.y} ${p.x},${p.y+6.5} ${p.x-6.5},${p.y}"/><circle class="spur-pulse" cx="${p.x}" cy="${p.y}" r="3.1"/><rect x="${sx-2.4}" y="${sy-2.4}" width="4.8" height="4.8" rx="1" fill="rgba(46,139,120,.55)"/></g>`;
 }).join('');
-route.innerHTML=`<line class="trunk-rail" x1="${gateX}" y1="12" x2="${gateX}" y2="${gateY}"/><path class="branch" id="routeBase" d="${rd}"/><path class="prog" id="routeProg" d="${rd}"/>${spurSvg}<g class="gate" transform="translate(${gateX} ${gateY})"><circle class="gate-halo" r="16"/><circle class="gate-core" r="10"/><circle class="gate-pin" r="3.2"/></g><circle class="dot" id="routeDot" r="5.5" cx="${gateX}" cy="${gateY-10}"/>`;
+route.innerHTML=`<line class="trunk-rail" x1="${gateX}" y1="18" x2="${gateX}" y2="${gateY}"/><path class="branch" id="routeBase" d="${rd}"/><path class="prog" id="routeProg" d="${rd}"/>${spurSvg}<g class="gate-node" transform="translate(${gateX} ${gateY})"><rect x="-6" y="-6" width="12" height="12" rx="2.5"/></g><g class="dot" id="routeDot"><rect x="-7" y="-2.2" width="14" height="4.4" rx="2"/><circle cx="0" cy="-5.2" r="2.2"/></g>`;
 const routeProg=$('#routeProg'),routeDot=$('#routeDot'),rLen=routeProg.getTotalLength(),spurs=$$('.spur',route);
 routeProg.style.strokeDasharray=rLen;routeProg.style.strokeDashoffset=rLen;
+const spurLens=pts.map((_,i)=>{
+  const el=spurs[i];
+  const ndEl=$('.nd',el);
+  const cx=Number(ndEl.getAttribute('points').split(' ')[0].split(',')[0]);
+  const cy=Number(ndEl.getAttribute('points').split(' ')[0].split(',')[1])+6.5;
+  let bestLen=0,bestDist=Infinity;
+  const samples=Math.max(120,Math.ceil(rLen));
+  for(let s=0;s<=samples;s++){
+    const L=(s/samples)*rLen;
+    const pt=routeProg.getPointAtLength(L);
+    const d=Math.hypot(pt.x-cx,pt.y-cy);
+    if(d<bestDist){bestDist=d;bestLen=L;}
+  }
+  return bestLen;
+});
 const roNum=$('#roNum'),roVal=$('#roVal'),roLbl=$('#roLbl'),roName=$('#roName'),roStat=$('#roStat'),jSticky=$('#jSticky');
 let activeStep=-1;
 function setActive(i){
@@ -1349,9 +1366,11 @@ function setActive(i){
   [roNum,roStat].forEach(el=>{el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')});
   spurs.forEach((g,k)=>{
     const ring=$('.nd-ring',g),nd=$('.nd',g),br=$('.branch',g);
-    ring.classList.toggle('lit',k<=i);ring.classList.toggle('act',k===i);
-    nd.classList.toggle('done',k<i);nd.classList.toggle('act',k===i);
-    br.classList.toggle('lit',k<=i);br.classList.toggle('act',k===i);
+    const isLit=k<=i,isAct=k===i;
+    g.classList.toggle('lit',isLit);g.classList.toggle('act',isAct);
+    ring.classList.toggle('lit',isLit);ring.classList.toggle('act',isAct);
+    nd.classList.toggle('done',k<i);nd.classList.toggle('act',isAct);
+    br.classList.toggle('lit',isLit);br.classList.toggle('act',isAct);
   });
 }
 function updateJourney(){
@@ -1360,8 +1379,14 @@ function updateJourney(){
   const c=STEPS.map((_,i)=>M.steps[i].top+M.steps[i].h/2);
   let f;if(yc<=c[0])f=0;else if(yc>=c[n-1])f=n-1;else{let i=0;while(yc>c[i+1])i++;f=i+(yc-c[i])/(c[i+1]-c[i])}
   const idx=Math.round(f);if(idx!==activeStep)setActive(idx);
-  const pr=clamp(f/(n-1));routeProg.style.strokeDashoffset=rLen*(1-pr);
-  const pt=routeProg.getPointAtLength(rLen*pr);routeDot.setAttribute('cx',pt.x.toFixed(1));routeDot.setAttribute('cy',pt.y.toFixed(1));
+  const lo=Math.max(0,Math.min(n-2,Math.floor(f)));
+  const frac=clamp(f-lo);
+  const startL=spurLens[lo],endL=spurLens[lo+1];
+  const len=startL+(endL-startL)*frac;
+  routeProg.style.strokeDashoffset=rLen-len;
+  const pt=routeProg.getPointAtLength(len),nxt=routeProg.getPointAtLength(Math.min(rLen,len+1));
+  const ang=Math.atan2(nxt.y-pt.y,nxt.x-pt.x)*180/Math.PI+90;
+  routeDot.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
   STEPS.forEach((s,i)=>{
     const m=M.steps[i],d=Math.abs(yc-c[i])/(S.vh*.7);
     s.el.style.opacity=(1-clamp(d)*.18).toFixed(2);
