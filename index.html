@@ -9,7 +9,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { position: relative; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F4F7FA 55%, #E5ECF3 100%); color: var(--text); font-family: system-ui, sans-serif; overflow-x: hidden; }
     .env-bg, .snake-stage, .stage { position: fixed; inset: 0; pointer-events: none; }
-    .env-bg { z-index: 0; overflow: hidden; opacity: .38; }
+    .env-bg { z-index: 0; overflow: hidden; opacity: .20; }
     .env-layer { position: absolute; inset: -6%; width: 112%; height: 112%; will-change: transform; }
     svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .snake-stage { z-index: 2; }
@@ -66,8 +66,8 @@
     <defs>
       <linearGradient id="tgrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
         <stop offset="0%" stop-color="#1F2A37" stop-opacity="0"/>
-        <stop offset="45%" stop-color="#1F2A37" stop-opacity=".45"/>
-        <stop offset="100%" stop-color="#1F2A37" stop-opacity="1"/>
+        <stop offset="50%" stop-color="#1F2A37" stop-opacity=".06"/>
+        <stop offset="100%" stop-color="#1F2A37" stop-opacity=".14"/>
       </linearGradient>
     </defs>
     <path id="trail" fill="none" stroke="url(#tgrad)" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="butt" visibility="hidden"/>
@@ -123,7 +123,7 @@
     const waveX = u => u <= 0 ? 0 : -Math.cos(Math.PI * u) * Math.min(1, u * 1.4);
 
     function build() {
-      const vw = document.documentElement.clientWidth, vh = innerHeight, pages = DATA.length + 1;
+      const vw = document.documentElement.clientWidth, vh = innerHeight, pages = DATA.length + 2;
       document.body.style.height = (vh * pages) + "px";
       svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
       nodes.querySelectorAll(".milestone").forEach(e => e.remove()); rail.innerHTML = "";
@@ -134,7 +134,7 @@
         nodes.appendChild(el); return el;
       });
       dots = Array.from({ length: pages }, (_, i) => {
-        const b = document.createElement("button"); b.title = i ? DATA[i - 1][0] : "00 • Overview";
+        const b = document.createElement("button"); b.title = i === 0 ? "00 • Overview" : i <= DATA.length ? DATA[i - 1][0] : "End";
         b.onclick = () => scrollTo({ top: i * vh, behavior: "smooth" }); rail.appendChild(b); return b;
       });
       onScroll();
@@ -150,36 +150,35 @@
       let active = -1;
 
       if (vis) {
-        const cx = vw * .5, amp = vw * (mob ? .26 : .34);
-        // Head descends smoothly from top (8% vh) to dead-center (50% vh) during first scroll, then stays locked at 50% vh
-        const headY = vh * (.08 + .42 * Math.min(1, p));
-        const tailSpan = Math.min(p, .68); // visible body length in page units
-        const tailY = headY - tailSpan * vh * .62;
+        const cx = vw * .5, amp = vw * (mob ? .22 : .28), endP = DATA.length + .5;
+        const enter = Math.min(1, p), exit = Math.max(0, Math.min(1, (p - DATA.length) / .5));
+        const headY = vh * (.08 + .42 * enter + .56 * exit);
+        const tailSpan = Math.min(p, .42);
+        const tailY = Math.min(headY, vh * (.08 + .42 * enter) - tailSpan * vh * .48 + exit * vh * .98);
 
-        const N = 40;
+        const N = 32;
         let d = "";
         for (let i = 0; i <= N; i++) {
-          const frac = i / N; // 0 = fading tail, 1 = leading head at screen center
-          const u = p - (1 - frac) * tailSpan;
+          const frac = i / N;
+          const u = Math.min(endP, p) - (1 - frac) * tailSpan;
           const x = cx + amp * waveX(u);
           const y = tailY + frac * (headY - tailY);
           d += (i === 0 ? "M" : "L") + `${x.toFixed(1)} ${y.toFixed(1)} `;
         }
         trail.setAttribute("d", d);
-        trail.setAttribute("stroke-dashoffset", (-p * vh * .45).toFixed(1));
+        trail.setAttribute("stroke-dashoffset", (-p * vh * .22).toFixed(1));
         tgrad.setAttribute("y1", tailY);
         tgrad.setAttribute("y2", headY);
 
-        // Trigger milestone when head reaches each page's corner apex (p near 1, 2, 3...)
         const idx = Math.round(p) - 1;
         if (idx >= 0 && idx < cards.length && Math.abs(p - (idx + 1)) < 0.34) active = idx;
       }
 
       hero.classList.toggle("hide", p > 0.22);
       cards.forEach((el, i) => el.classList.toggle("show", i === active));
-      const page = Math.min(DATA.length, Math.max(0, Math.round(p)));
+      const page = Math.min(DATA.length + 1, Math.max(0, Math.round(p)));
       dots.forEach((d, i) => d.classList.toggle("on", i === page));
-      hud.textContent = `${String(page).padStart(2, "0")} / ${String(DATA.length).padStart(2, "0")}`;
+      hud.textContent = page > DATA.length ? "END • 10" : `${String(page).padStart(2, "0")} / ${String(DATA.length).padStart(2, "0")}`;
     }
     function tick(now) {
       const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now;
