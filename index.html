@@ -186,13 +186,23 @@ section{position:relative}
 .journey .wrap{max-width:1480px}
 .j-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,310px);gap:clamp(2rem,4vw,5rem)}
 .j-sticky{position:sticky;top:0;order:2;align-self:start;height:100vh;height:100svh;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:clamp(1rem,2vw,1.8rem)}
-.route{height:min(58svh,500px);aspect-ratio:1/10;flex:none;overflow:visible}
-.route .base{fill:none;stroke:rgba(16,34,44,.16);stroke-width:2.5;stroke-linecap:round}
-.route .prog{fill:none;stroke:var(--signal-ink);stroke-width:3.5;stroke-linecap:round}
-.route .nd{fill:var(--paper);stroke:rgba(16,34,44,.28);stroke-width:2;transition:fill .5s,stroke .5s,r .5s var(--ease)}
+.route{height:min(66svh,580px);width:128px;flex:none;overflow:visible}
+.route .trunk-rail{fill:none;stroke:rgba(11,37,69,.14);stroke-width:2;stroke-linecap:round}
+.route .gate-halo{fill:rgba(245,165,36,.16);stroke:rgba(245,165,36,.55);stroke-width:1.5;animation:gatePulse 2.4s ease-in-out infinite}
+@keyframes gatePulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.22);opacity:.35}}
+.route .gate-core{fill:var(--lantern);stroke:var(--navy);stroke-width:2.2}
+.route .gate-pin{fill:var(--navy)}
+.route .branch{fill:none;stroke:rgba(11,37,69,.15);stroke-width:2;stroke-linecap:round;transition:stroke .45s var(--ease),opacity .45s var(--ease)}
+.route .branch.lit{stroke:rgba(10,115,119,.45)}
+.route .branch.act{stroke:var(--lantern);stroke-width:2.6}
+.route .prog{fill:none;stroke:var(--signal-ink);stroke-width:3.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(19,168,168,.35))}
+.route .nd-ring{fill:none;stroke:rgba(11,37,69,.16);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .4s,stroke .4s}
+.route .nd-ring.lit{opacity:.75;stroke:rgba(10,115,119,.4)}
+.route .nd-ring.act{opacity:1;stroke:var(--lantern);stroke-width:2}
+.route .nd{fill:var(--paper);stroke:rgba(16,34,44,.32);stroke-width:2.2;transition:fill .45s,stroke .45s,r .45s var(--ease)}
 .route .nd.done{fill:var(--signal-ink);stroke:var(--signal-ink)}
-.route .nd.act{fill:var(--lantern);stroke:var(--ink);r:9}
-.route .dot{fill:var(--lantern);stroke:var(--ink);stroke-width:2}
+.route .nd.act{fill:var(--lantern);stroke:var(--navy);stroke-width:2.4;r:8.5}
+.route .dot{fill:#FFFFFF;stroke:var(--signal-ink);stroke-width:2.8;filter:drop-shadow(0 0 7px rgba(19,168,168,.8))}
 .readout{min-width:0}
 .ro-n{display:flex;align-items:baseline;gap:.8rem}
 .ro-n .n{font:650 clamp(3.2rem,5.6vw,5.4rem)/.85 var(--display);font-stretch:78%;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block}
@@ -1306,12 +1316,30 @@ STEPS.forEach((s,i)=>{
   const img=$('img',a),fig=$('.shot',a);img.addEventListener('error',()=>fig.classList.add('is-missing'));
   s.el=a;s.frame=$('.shot-frame',a);s.img_=img;
 });
-// route
-const route=$('#route'),NS_='http://www.w3.org/2000/svg';
-const pts=STEPS.map((_,i)=>[i%2?54:26,40+i*80]);
-let rd=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];rd+=`C${x0} ${y0+44} ${x1} ${y1-44} ${x1} ${y1}`}
-route.innerHTML=`<path class="base" d="${rd}"/><path class="prog" id="routeProg" d="${rd}"/>${pts.map((p,i)=>`<circle class="nd" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('')}<circle class="dot" id="routeDot" r="5" cx="${pts[0][0]}" cy="${pts[0][1]}"/>`;
-const routeProg=$('#routeProg'),routeDot=$('#routeDot'),rLen=routeProg.getTotalLength(),nds=$$('.nd',route);
+// route: transistor-like signal expansion along the 10-step spine
+const route=$('#route');
+route.setAttribute('viewBox','0 0 128 860');
+const gateX=64,gateY=832;
+const pts=STEPS.map((_,i)=>{
+  const y=760-i*74;
+  const dir=i%2===0?-1:1;
+  const x=gateX+dir*(22+(i%3)*6);
+  return {x,y,dir,tx:gateX+dir*6,ty:y+24};
+});
+let rd=`M${gateX} ${gateY-10}L${gateX} ${pts[0].ty}`;
+pts.forEach((p,i)=>{
+  rd+=`C${gateX} ${p.ty-14} ${p.tx} ${p.y+16} ${p.x} ${p.y}`;
+  if(i<pts.length-1){
+    const nxt=pts[i+1];
+    rd+=`L${p.tx} ${p.ty}L${gateX} ${nxt.ty}`;
+  }
+});
+const spurSvg=pts.map((p,i)=>{
+  const sx=p.x+p.dir*18,sy=p.y-10;
+  return `<g class="spur" data-i="${i}"><path class="branch" d="M${p.x} ${p.y}L${sx} ${sy}"/><circle class="nd-ring" cx="${p.x}" cy="${p.y}" r="11"/><circle class="nd" cx="${p.x}" cy="${p.y}" r="6"/><circle cx="${sx}" cy="${sy}" r="2.3" fill="rgba(10,115,119,.45)"/></g>`;
+}).join('');
+route.innerHTML=`<line class="trunk-rail" x1="${gateX}" y1="12" x2="${gateX}" y2="${gateY}"/><path class="branch" id="routeBase" d="${rd}"/><path class="prog" id="routeProg" d="${rd}"/>${spurSvg}<g class="gate" transform="translate(${gateX} ${gateY})"><circle class="gate-halo" r="16"/><circle class="gate-core" r="10"/><circle class="gate-pin" r="3.2"/></g><circle class="dot" id="routeDot" r="5.5" cx="${gateX}" cy="${gateY-10}"/>`;
+const routeProg=$('#routeProg'),routeDot=$('#routeDot'),rLen=routeProg.getTotalLength(),spurs=$$('.spur',route);
 routeProg.style.strokeDasharray=rLen;routeProg.style.strokeDashoffset=rLen;
 const roNum=$('#roNum'),roVal=$('#roVal'),roLbl=$('#roLbl'),roName=$('#roName'),roStat=$('#roStat'),jSticky=$('#jSticky');
 let activeStep=-1;
@@ -1319,7 +1347,12 @@ function setActive(i){
   activeStep=i;const s=STEPS[i];
   roNum.textContent=String(i+1).padStart(2,'0');roVal.textContent=s.val;roLbl.textContent=s.lbl;roName.textContent=s.tag;
   [roNum,roStat].forEach(el=>{el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')});
-  nds.forEach((n,k)=>{n.classList.toggle('done',k<i);n.classList.toggle('act',k===i)});
+  spurs.forEach((g,k)=>{
+    const ring=$('.nd-ring',g),nd=$('.nd',g),br=$('.branch',g);
+    ring.classList.toggle('lit',k<=i);ring.classList.toggle('act',k===i);
+    nd.classList.toggle('done',k<i);nd.classList.toggle('act',k===i);
+    br.classList.toggle('lit',k<=i);br.classList.toggle('act',k===i);
+  });
 }
 function updateJourney(){
   const n=STEPS.length,yc=S.y+S.vh*.5;
@@ -1327,7 +1360,7 @@ function updateJourney(){
   const c=STEPS.map((_,i)=>M.steps[i].top+M.steps[i].h/2);
   let f;if(yc<=c[0])f=0;else if(yc>=c[n-1])f=n-1;else{let i=0;while(yc>c[i+1])i++;f=i+(yc-c[i])/(c[i+1]-c[i])}
   const idx=Math.round(f);if(idx!==activeStep)setActive(idx);
-  const pr=f/(n-1);routeProg.style.strokeDashoffset=rLen*(1-pr);
+  const pr=clamp(f/(n-1));routeProg.style.strokeDashoffset=rLen*(1-pr);
   const pt=routeProg.getPointAtLength(rLen*pr);routeDot.setAttribute('cx',pt.x.toFixed(1));routeDot.setAttribute('cy',pt.y.toFixed(1));
   STEPS.forEach((s,i)=>{
     const m=M.steps[i],d=Math.abs(yc-c[i])/(S.vh*.7);
