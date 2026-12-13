@@ -114,15 +114,16 @@ section{position:relative}
 /* ---------- Pillars ---------- */
 .pillars{background:#06182B;padding:clamp(3rem,8vw,7rem) 0 clamp(5rem,10vw,9rem)}
 .pillars h2{font-size:clamp(2rem,4.2vw,3.6rem);max-width:15ch;margin-bottom:clamp(2rem,4vw,3.5rem)}
-.panels{display:flex;gap:1rem;height:clamp(380px,52vh,500px)}
-.panel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-align:left;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);padding:1.6rem;transition:flex-grow .9s var(--ease),background .6s,border-color .6s}
-.panel[aria-expanded="true"]{flex-grow:3.1;background:linear-gradient(160deg,rgba(19,168,168,.28),rgba(11,37,69,.6) 70%);border-color:rgba(94,214,211,.5)}
-.panel svg{width:54px;height:54px;stroke:var(--signal-lite);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s var(--ease)}
-.panel[aria-expanded="true"] svg{transform:scale(1.15) translateY(2px)}
-.panel .inner{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;min-width:min(310px,70vw)}
-.panel h3{font-size:clamp(1.35rem,2.1vw,1.9rem);margin-bottom:.6rem}
-.panel p{max-width:30ch;color:var(--on-dark-soft);max-height:0;opacity:0;transform:translateY(12px);transition:max-height .8s var(--ease),opacity .5s,transform .8s var(--ease)}
-.panel[aria-expanded="true"] p{max-height:12rem;opacity:1;transform:none;transition-delay:.12s}
+.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.panel{position:relative;min-width:0;min-height:clamp(250px,30vh,310px);overflow:hidden;text-align:left;border-radius:24px;border:1.5px solid rgba(155,227,225,.24);background:rgba(11,37,69,.72);padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.panel:hover{border-color:rgba(94,214,211,.55);background:rgba(14,58,59,.68);transform:translateY(-2px)}
+.panel[aria-expanded="true"]{background:linear-gradient(160deg,rgba(19,168,168,.26),rgba(11,37,69,.92) 75%);border-color:var(--signal-lite);box-shadow:0 20px 44px -26px rgba(0,0,0,.75)}
+.panel svg{width:46px;height:46px;flex:none;stroke:var(--signal-lite);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.panel[aria-expanded="true"] svg{transform:scale(1.06)}
+.panel .inner{position:relative;width:100%;min-width:0}
+.panel h3{font-size:clamp(1.25rem,1.65vw,1.65rem);margin-bottom:.55rem;line-height:1.15;overflow-wrap:anywhere}
+.panel p{max-width:34ch;color:var(--on-dark-soft);font-size:.98rem;line-height:1.55;max-height:0;opacity:0;overflow:hidden;transform:translateY(8px);transition:max-height .45s var(--ease),opacity .3s,transform .45s var(--ease)}
+.panel[aria-expanded="true"] p{max-height:14rem;opacity:1;transform:none}
 
 /* ---------- Journey ---------- */
 .journey{background:var(--paper);padding:clamp(4rem,9vw,8rem) 0 clamp(3rem,6vw,6rem)}
@@ -238,7 +239,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tilt-card figcaption{margin-top:.8rem;font-weight:600;font-size:.96rem}
 .tilt-card.is-missing img{display:none}
 .tilt-card.is-missing .shot-missing{display:flex}
-.tilt .shot-missing{margin-bottom:0}
+.shot-missing{margin-bottom:0}
 
 /* ---------- Footer ---------- */
 footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2rem}
@@ -250,11 +251,6 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 .legal{margin-top:3rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);color:var(--on-dark-soft);font-size:.9rem}
 
 /* ---------- Dialog ---------- */
-dialog{margin:auto;border:0;border-radius:28px;padding:0;width:min(520px,92vw);background:#fff;color:var(--ink);box-shadow:0 50px 120px -30px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(6,24,43,.62);backdrop-filter:blur(6px)}
-dialog[open]{animation:pop .6s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
-.dlg{padding:clamp(1.4rem,4vw,2.4rem)}
 .dlg h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.4rem}
 .dlg .sub{color:var(--ink-soft);margin-bottom:1.4rem}
 .x{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;font-size:1.5rem;line-height:1;transition:background .3s}
@@ -292,8 +288,8 @@ dialog[open]{animation:pop .6s var(--ease)}
   .ro-name{display:block;font-weight:600;margin-left:auto;text-align:right;line-height:1.2;max-width:8rem}
   .step{min-height:auto;padding:9vh 0}
   .node-grid,.reach-grid{grid-template-columns:1fr}
-  .panels{flex-direction:column;height:auto;gap:.75rem}
-  .panel{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:1rem;align-items:start;padding:1.15rem 1.2rem;border-radius:22px}
+  .panels{display:grid;grid-template-columns:1fr;gap:.75rem}
+  .panel{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:1rem;align-items:start;padding:1.15rem 1.2rem;border-radius:22px}
   .panel svg{width:44px;height:44px}
   .panel[aria-expanded="true"] svg{transform:none}
   .panel .inner{position:static;min-width:0;padding-top:.2rem}
@@ -334,7 +330,6 @@ dialog[open]{animation:pop .6s var(--ease)}
     <li><a href="#node" data-sec="node">The gateway</a></li>
     <li><a href="#reach" data-sec="reach">Reach</a></li>
   </ul>
-  <button class="btn btn-primary mag" data-open-form>Request a pilot</button>
 </header>
 
 <main>
@@ -354,8 +349,7 @@ dialog[open]{animation:pop .6s var(--ease)}
       <h1>One internet link for a whole village.</h1>
       <p>BridgeNet is a low-cost, off-grid Wi-Fi mesh with a sign-in page instead of an app. It stretches a single uplink across scattered homes.</p>
       <div class="row">
-        <button class="btn btn-primary mag" data-open-form>Request a pilot</button>
-        <a class="btn btn-ghost mag" href="#journey">See how it is built</a>
+        <a class="btn btn-primary mag" href="#journey">See how it is built</a>
       </div>
     </div>
     <div class="hero-copy hero-b" id="copyB">
@@ -463,12 +457,12 @@ dialog[open]{animation:pop .6s var(--ease)}
             <path class="bp" d="M412 182v-0M412 240v30"/>
           </g>
           <g id="hotspots">
-            <g class="hs" data-k="compute" transform="translate(500 212)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>Raspberry Pi 5</title></g>
-            <g class="hs" data-k="guard" transform="translate(412 142)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>Sign-in gate</title></g>
-            <g class="hs" data-k="storage" transform="translate(470 290)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>NVMe vault</title></g>
-            <g class="hs" data-k="network" transform="translate(562 146)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>Network ports</title></g>
-            <g class="hs" data-k="power" transform="translate(165 360)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>Solar power</title></g>
-            <g class="hs" data-k="shell" transform="translate(135 196)" aria-hidden="true"><circle class="p" r="12"/><circle class="c" r="9"/><title>Weatherproof shell</title></g>
+            <g class="hs" data-k="compute" role="button" tabindex="0" aria-label="Inspect Raspberry Pi 5" transform="translate(500 212)"><circle class="p" r="12"/><circle class="c" r="9"/><title>Raspberry Pi 5</title></g>
+            <g class="hs" data-k="guard" role="button" tabindex="0" aria-label="Inspect Sign-in gate" transform="translate(412 142)"><circle class="p" r="12"/><circle class="c" r="9"/><title>Sign-in gate</title></g>
+            <g class="hs" data-k="storage" role="button" tabindex="0" aria-label="Inspect NVMe vault" transform="translate(470 290)"><circle class="p" r="12"/><circle class="c" r="9"/><title>NVMe vault</title></g>
+            <g class="hs" data-k="network" role="button" tabindex="0" aria-label="Inspect Network ports" transform="translate(562 146)"><circle class="p" r="12"/><circle class="c" r="9"/><title>Network ports</title></g>
+            <g class="hs" data-k="power" role="button" tabindex="0" aria-label="Inspect Solar power" transform="translate(165 360)"><circle class="p" r="12"/><circle class="c" r="9"/><title>Solar power</title></g>
+            <g class="hs" data-k="shell" role="button" tabindex="0" aria-label="Inspect Weatherproof shell" transform="translate(135 196)"><circle class="p" r="12"/><circle class="c" r="9"/><title>Weatherproof shell</title></g>
           </g>
         </svg>
       </div>
@@ -518,13 +512,12 @@ dialog[open]{animation:pop .6s var(--ease)}
     <h2>Easy, safe, and affordable internet for everyone.</h2>
     <p class="lead">Next up are controlled household pilots in settlements such as Kampung Orang Asli Gombak, testing sign-in, signal, battery life and heat.</p>
     <figure class="tilt" id="tilt">
-      <div class="tilt-card" id="tiltCard">
+      <div class="tilt-card shot" id="tiltCard">
         <img src="symphoni.webp" alt="End-to-end BridgeNet rural community network architecture summary diagram" loading="lazy" />
         <div class="shot-missing">Add symphoni.webp next to this file</div>
         <figcaption>The whole BridgeNet network, from uplink to the last home</figcaption>
       </div>
     </figure>
-    <button class="btn btn-primary mag" data-open-form>Request a pilot</button>
   </div>
 </section>
 </main>
@@ -540,31 +533,6 @@ dialog[open]{animation:pop .6s var(--ease)}
     <p class="legal">Rural community edge architecture. Low-cost, off-grid and resilient.</p>
   </div>
 </footer>
-
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg" id="dlgBox">
-    <button class="x" id="dlgClose" aria-label="Close">&times;</button>
-    <div class="head">
-      <h2 id="dlgTitle">Request a pilot</h2>
-      <p class="sub">Tell us about your village or organisation and we will reply shortly.</p>
-    </div>
-    <form id="form">
-      <label class="fld"><span>Your name</span><input name="name" required autocomplete="name" /></label>
-      <label class="fld"><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
-      <label class="fld"><span>Village or organisation</span><input name="org" autocomplete="organization" /></label>
-      <label class="fld"><span>I am a</span>
-        <select name="role"><option>Community leader</option><option>Funder or partner</option><option>Engineer or volunteer</option></select>
-      </label>
-      <button class="btn btn-primary" type="submit">Send request</button>
-    </form>
-    <div class="ok" role="status">
-      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" style="stroke-dasharray:none"/><path d="M22 37l10 10 18-22"/></svg>
-      <h2>Request sent</h2>
-      <p class="sub">Thank you. Our team will get back to you shortly.</p>
-      <button class="btn btn-ghost" type="button" data-close-form>Close</button>
-    </div>
-  </div>
-</dialog>
 
 <script>
 (()=>{
@@ -747,8 +715,7 @@ function updateStatement(){
 const panels=$$('.panel');
 panels.forEach(p=>{
   const set=()=>panels.forEach(o=>o.setAttribute('aria-expanded',o===p?'true':'false'));
-  p.addEventListener('click',set);p.addEventListener('focus',set);
-  if(fine)p.addEventListener('pointerenter',set);
+  p.addEventListener('click',set);
 });
 
 /* ====================================================== JOURNEY */
@@ -824,7 +791,10 @@ function pick(k){
   regions.forEach(r=>r.classList.toggle('on',r.dataset.k===k));
   hotspots.forEach(h=>h.classList.toggle('on',h.dataset.k===k));
 }
-hotspots.forEach(h=>h.addEventListener('click',()=>pick(h.dataset.k)));
+hotspots.forEach(h=>{
+  h.addEventListener('click',()=>pick(h.dataset.k));
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(h.dataset.k)}});
+});
 pick('compute');
 const bpEls=$$('#bp .bp'),bpLen=bpEls.map(e=>{let l=0;try{l=e.getTotalLength()}catch(_){}return l||1});
 bpEls.forEach((e,i)=>{e.style.strokeDasharray=bpLen[i];e.style.strokeDashoffset=bpLen[i]});
@@ -931,13 +901,6 @@ if(fine){
 }
 
 /* ====================================================== DIALOG */
-const dlg=$('#dlg'),dlgBox=$('#dlgBox');
-$$('[data-open-form]').forEach(b=>b.addEventListener('click',()=>{dlgBox.classList.remove('sent');dlg.showModal()}));
-$('#dlgClose').addEventListener('click',()=>dlg.close());
-$$('[data-close-form]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('#form').addEventListener('submit',e=>{e.preventDefault();/* TODO: send new FormData(e.target) to your own endpoint here */dlgBox.classList.add('sent');e.target.reset()});
-
 /* ====================================================== ANCHORS */
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
