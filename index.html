@@ -28,18 +28,20 @@
     .milestone h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.2; color: var(--primary); margin-bottom: .65rem; }
     .milestone h2 b { color: var(--accent); }
     .milestone p { font-size: clamp(.92rem, 1.12vw, 1.06rem); line-height: 1.65; }
-    .step-side-fig { position: fixed; left: 16px; top: 50%; width: min(500px, 34vw); height: min(56vh, 390px); opacity: 0; transform: translateY(calc(-50% + 14px)); transition: opacity .45s ease, transform .45s ease; pointer-events: none; z-index: 3; }
+    .step-side-fig { position: fixed; top: 50%; width: min(440px, 32vw); max-height: 58vh; opacity: 0; transform: translateY(calc(-50% + 14px)); transition: opacity .45s ease, transform .45s ease; pointer-events: none; z-index: 3; }
+    .step-side-fig.left-side { left: clamp(80px, 9vw, 136px); right: auto; }
+    .step-side-fig.right-side { right: clamp(80px, 9vw, 136px); left: auto; }
     .step-side-fig.show { opacity: 1; transform: translateY(-50%); }
-    .step-side-box { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 1.05rem 1.15rem; background: #FFFFFF; border: 2px solid #0B2545; border-radius: 14px; box-shadow: 0 18px 38px rgba(11,37,69,.22), 0 0 0 4px rgba(19,168,168,.16); }
-    .step-side-box svg { width: 100%; flex: 1 1 auto; min-height: 0; display: block; }
-    .step-side-box figcaption { margin-top: .6rem; font: 700 .74rem ui-monospace, monospace; letter-spacing: .04em; color: var(--primary); line-height: 1.4; }
+    .step-side-box { width: 100%; height: 100%; display: flex; flex-direction: column; padding: .85rem .95rem; background: #FFFFFF; border: 2px solid #0B2545; border-radius: 14px; box-shadow: 0 18px 38px rgba(11,37,69,.22), 0 0 0 4px rgba(19,168,168,.16); }
+    .step-side-box img { width: 100%; flex: 1 1 auto; min-height: 0; max-height: 44vh; object-fit: contain; border-radius: 8px; display: block; }
+    .step-side-box figcaption { margin-top: .55rem; font: 700 .74rem ui-monospace, monospace; letter-spacing: .04em; color: var(--primary); line-height: 1.4; }
     .rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 4; }
     .rail button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: rgba(11,37,69,.22); cursor: pointer; transition: all .35s ease; padding: 0; }
     .rail button.on { height: 24px; background: var(--secondary); }
     .hud { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); font: 700 .74rem ui-monospace, monospace; letter-spacing: .12em; color: var(--primary); background: rgba(255,255,255,.78); backdrop-filter: blur(8px); padding: .42rem .9rem; border-radius: 99px; border: 1px solid rgba(11,37,69,.1); z-index: 4; }
     @media (max-width: 720px) {
       .milestone { width: min(295px, 78vw); background: rgba(244,247,250,.92); backdrop-filter: blur(8px); padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid rgba(11,37,69,.1); }
-      .milestone.right { right: 8vw; } .milestone.left { left: 8vw; } .env-layer { opacity: .65; } .rail { right: 8px; }
+      .milestone.right { right: 8vw; } .milestone.left { left: 8vw; } .step-side-fig.left-side, .step-side-fig.right-side { left: 8vw; right: 8vw; top: 20%; width: min(295px, 78vw); max-height: 26vh; transform: none; } .step-side-fig.show { transform: none; } .env-layer { opacity: .65; } .rail { right: 8px; }
     }
   </style>
 </head>
@@ -122,7 +124,7 @@
       </g>`;
     });
 
-    let cur = 0, tgt = 0, raf = 0, last = 0, mx = 0, my = 0, cards = [], dots = [];
+    let cur = 0, tgt = 0, raf = 0, last = 0, mx = 0, my = 0, cards = [], dots = [], step1Fig = null, step2Fig = null, step3Fig = null;
     // Wave function in world units u (where u = 0 at top, u = 1 at Page 01 right peak, u = 2 at Page 02 left peak...)
     // Half-integer u (0.5, 1.5, 2.5...) crosses center (0); integer u (1, 2, 3...) hits alternating +1 (right) and -1 (left) peaks
     const waveX = u => u <= 0 ? 0 : -Math.cos(Math.PI * u) * Math.min(1, u * 1.4);
@@ -131,13 +133,25 @@
       const vw = document.documentElement.clientWidth, vh = innerHeight, pages = DATA.length + 2;
       document.body.style.height = (vh * pages) + "px";
       svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
-      nodes.querySelectorAll(".milestone").forEach(e => e.remove()); rail.innerHTML = "";
+      nodes.querySelectorAll(".milestone, .step-side-fig").forEach(e => e.remove()); rail.innerHTML = "";
       cards = DATA.map(([tag, title, body], i) => {
         const el = document.createElement("article");
         el.className = `milestone ${i % 2 === 0 ? "right" : "left"}`;
         el.innerHTML = `<span>${tag}</span><h2>${title}</h2><p>${body}</p>`;
         nodes.appendChild(el); return el;
       });
+      step1Fig = document.createElement("figure");
+      step1Fig.className = "step-side-fig left-side";
+      step1Fig.innerHTML = `<div class="step-side-box"><img src="step1.webp" alt="Agency, village leadership alignment, and PoP access diagram" /><figcaption>Step 1 — Agency &amp; Village PoP Alignment</figcaption></div>`;
+      nodes.appendChild(step1Fig);
+      step2Fig = document.createElement("figure");
+      step2Fig.className = "step-side-fig right-side";
+      step2Fig.innerHTML = `<div class="step-side-box"><img src="step2.webp" alt="Upstream backhaul termination and weatherproof solar power diagram" /><figcaption>Step 2 — Upstream Line &amp; Weatherproof Power</figcaption></div>`;
+      nodes.appendChild(step2Fig);
+      step3Fig = document.createElement("figure");
+      step3Fig.className = "step-side-fig left-side";
+      step3Fig.innerHTML = `<div class="step-side-box"><img src="step3.webp" alt="Raspberry Pi 5 edge gateway with NVMe storage and Layer 2 trunk diagram" /><figcaption>Step 3 — Raspberry Pi 5 Edge Gateway</figcaption></div>`;
+      nodes.appendChild(step3Fig);
       dots = Array.from({ length: pages }, (_, i) => {
         const b = document.createElement("button"); b.title = i === 0 ? "00 • Overview" : i <= DATA.length ? DATA[i - 1][0] : "End";
         b.onclick = () => scrollTo({ top: i * vh, behavior: "smooth" }); rail.appendChild(b); return b;
@@ -181,6 +195,9 @@
 
       hero.classList.toggle("hide", p > 0.22);
       cards.forEach((el, i) => el.classList.toggle("show", i === active));
+      if (step1Fig) step1Fig.classList.toggle("show", active === 0);
+      if (step2Fig) step2Fig.classList.toggle("show", active === 1);
+      if (step3Fig) step3Fig.classList.toggle("show", active === 2);
       const page = Math.min(DATA.length + 1, Math.max(0, Math.round(p)));
       dots.forEach((d, i) => d.classList.toggle("on", i === page));
       hud.textContent = page > DATA.length ? "END • 10" : `${String(page).padStart(2, "0")} / ${String(DATA.length).padStart(2, "0")}`;
