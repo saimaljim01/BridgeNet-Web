@@ -40,8 +40,8 @@ section{position:relative}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.6rem;border-radius:999px;font:600 1rem var(--body);text-decoration:none;transition:transform .5s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
-.btn-primary{background:var(--lantern);color:#10222C;box-shadow:0 10px 30px -10px rgba(245,165,36,.7)}
-.btn-primary:hover{background:#FFB93D}
+.btn-primary{background:#F59E0B;color:#10222C;box-shadow:0 10px 30px -10px rgba(245,158,11,.75)}
+.btn-primary:hover{background:#FBBF24}
 .btn-ghost{border:1.5px solid currentColor}
 .btn-ghost:hover{background:rgba(127,127,127,.14)}
 
@@ -123,11 +123,10 @@ section{position:relative}
 .abs-holder p{color:var(--on-dark);font-size:1.05rem;line-height:1.72;max-width:none}
 .abs-kw{margin-top:1.1rem;padding-top:.95rem;border-top:1px solid rgba(155,227,225,.18);color:var(--signal-lite);font-size:.96rem;font-weight:500;letter-spacing:.01em}
 .intro-box{margin-top:2.2rem}
-.intro-box h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:1.2rem}
-.intro-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.intro-pt{border-radius:22px;border:1.5px solid rgba(155,227,225,.22);background:rgba(11,37,69,.72);padding:1.35rem}
-.intro-pt h3{font-size:1.18rem;color:var(--signal-lite);margin-bottom:.45rem}
-.intro-pt p{color:var(--on-dark-soft);font-size:.98rem;line-height:1.58}
+.intro-box h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:1.4rem}
+.intro-holder{border-radius:24px;border:1.5px solid rgba(155,227,225,.24);background:rgba(11,37,69,.78);padding:clamp(1.4rem,3vw,2.2rem);width:100%}
+.intro-holder p{color:var(--on-dark);font-size:1.05rem;line-height:1.72;max-width:none}
+.intro-holder p+p{margin-top:1rem}
 
 /* ---------- 3D Materials & Resources ---------- */
 .mat3d{background:#06182B;padding:0 0 clamp(4rem,8vw,7rem)}
@@ -523,19 +522,10 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
     </div>
     <div class="intro-box">
       <h2>Introduction</h2>
-      <div class="intro-points">
-        <article class="intro-pt">
-          <h3>Last-mile gap</h3>
-          <p>Around 2.6 billion people remain offline globally, and JENDELA or JAKOA backhaul in Orang Asli settlements still needs last-mile reach across dispersed homes.</p>
-        </article>
-        <article class="intro-pt">
-          <h3>Three setup flaws</h3>
-          <p>Multi-hop single-radio mesh drops speed past two hops, double-NAT hides MAC and IP visibility, and basic gateways hit worker starvation, bufferbloat, and brute-force attacks.</p>
-        </article>
-        <article class="intro-pt">
-          <h3>SeRAN architecture</h3>
-          <p>BridgeNet (SeRAN) pairs bridge OpenWrt and 5 GHz links with one Raspberry Pi 5 gateway (~RM150 per node) for app-free sign-in and four-layer edge defence.</p>
-        </article>
+      <div class="intro-holder">
+        <p>Broadband connectivity underpins modern education, healthcare delivery, digital financial inclusion, and public administration, yet roughly 2.6 billion people globally remain offline, concentrated disproportionately across rural and indigenous communities (International Telecommunication Union, 2023). Within Malaysia, national initiatives such as Jalinan Digital Negara (JENDELA) have expanded macro-cell and satellite backhaul reach toward remote and Orang Asli settlements overseen by Jabatan Kemajuan Orang Asli (JAKOA). However, extending a single community backhaul link—whether via Low Earth Orbit (LEO) satellite terminal, 4G/5G Customer Premises Equipment (CPE), or community fibre—across physically dispersed dwellings introduces a persistent last-mile distribution gap.</p>
+        <p>Commercial enterprise Wi-Fi controllers, carrier-grade gateways, and managed VLAN switches impose prohibitive capital expenditures (CAPEX), continuous power budgets incompatible with off-grid solar microgrids, and operational complexity requiring on-site network administrators. Conversely, existing low-cost community network prototypes suffer from three structural limitations. First, multi-hop wireless mesh topologies built on single-radio microcontrollers experience severe half-duplex airtime contention and throughput collapse beyond two hops (Cilfone et al., 2019; Pueyo Centelles et al., 2021). Second, cascading consumer routers in double-NAT repeater configurations obscures per-client Media Access Control (MAC) and Internet Protocol (IP) identities, preventing per-device fairness enforcement and diagnostic isolation. Third, lightweight edge gateways using synchronous user-space web servers and static firewall rules suffer from worker-thread starvation under concurrent captive-portal onboarding, severe uplink bufferbloat during asymmetric contention, and vulnerability to automated credential-stuffing floods.</p>
+        <p>To overcome these limitations, this work introduces BridgeNet (Secure Rural Access Network, SeRAN), a self-contained edge gateway and distribution architecture designed for zero-administration rural deployment. Unlike multi-hop mesh routers or standalone offline content servers such as Internet-in-a-Box, BridgeNet separates high-throughput wireless distribution (bridge-mode OpenWrt access points and directional 5 GHz links) from centralised policy enforcement on a single Raspberry Pi 5 gateway. At the gateway, it combines an RFC 8910/8908 captive portal, kernel-level MAC gating, an algorithmic brute-force tarpit, sch_cake fair queuing, and a local SHA-256 quarantine vault within a hardware budget of about RM150 per node. The objectives are to (1) build a low-capital-cost edge architecture, (2) onboard users offline without any mobile application, and (3) validate a four-layer edge defence empirically.</p>
       </div>
     </div>
   </div>
