@@ -212,6 +212,8 @@ section{position:relative}
 .step p.body{max-width:46rem;font-size:clamp(1.1rem,1.35vw,1.28rem);line-height:1.7;color:#33474F}
 .shot{margin-top:.6rem;width:100%;max-width:50rem}
 .shot-frame{position:relative;overflow:hidden;background:#F4F7FA;border:2px solid var(--navy);border-radius:22px;box-shadow:0 30px 60px -34px rgba(11,37,69,.5),0 0 0 6px rgba(19,168,168,.14);clip-path:inset(100% 0 0 0 round 22px)}
+.shot img,.tilt-card img{opacity:1 !important;filter:contrast(1.16) saturate(1.24) brightness(1.02) !important;transition:transform .45s var(--ease),filter .35s var(--ease)}
+.shot-frame,.tilt-card{background:#FFFFFF !important}
 .shot img{width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:center;transform:scale(1.1);transform-origin:50% 100%;will-change:transform}
 .shot figcaption{margin-top:.9rem;font-size:1rem;font-weight:500;color:var(--ink-soft)}
 .shot-missing{display:none;min-height:220px;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;color:var(--signal-ink);font-weight:600;background:repeating-linear-gradient(45deg,#EAF4F3 0 12px,#fff 12px 24px)}
@@ -239,23 +241,35 @@ section{position:relative}
 .find-subframe b{display:block;color:var(--signal-lite);font-size:.96rem;margin-bottom:.35rem}
 .find-subframe span{display:block;color:var(--on-dark-soft);font-size:.92rem;line-height:1.5}
 
-/* ---------- Discussions & Recommendations (Split Editorial Ledger) ---------- */
-.disc-rec{background:#F4F7FA;color:var(--ink);padding:clamp(4rem,8.5vw,7.5rem) 0;border-top:3px solid var(--navy)}
+.findings-sec{background:radial-gradient(circle at 82% 16%,rgba(19,168,168,.24),transparent 42%),linear-gradient(155deg,#041322 0%,#0B2545 55%,#072C37 100%)}
+.find-card{transform:translate3d(0,36px,-65px) rotateX(12deg) rotateY(-10deg) scale(.93);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.find-card:hover{box-shadow:0 28px 56px -24px rgba(19,168,168,.35)}
+.find-sig{margin-top:.85rem;padding-top:.65rem;border-top:1px dashed rgba(155,227,225,.22);font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--signal-lite);display:flex;justify-content:space-between;align-items:center}
+.find-sig span{color:var(--lantern)}
+
+/* ---------- Discussions & Recommendations (Redesigned Editorial Cards) ---------- */
+.disc-rec{background:linear-gradient(180deg,#EEF4F6 0%,#F7FAFB 100%);color:var(--ink);padding:clamp(4rem,8.5vw,7.5rem) 0;border-top:2px solid rgba(11,37,69,.14)}
 .disc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:2.4rem}
 .disc-head h2{font-size:clamp(2.1rem,4.3vw,3.7rem);color:var(--navy);max-width:16ch}
 .disc-head p{color:var(--ink-soft);max-width:38rem;line-height:1.6}
-.dr-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.dr-pane{border-radius:24px;background:#FFFFFF;border:1.5px solid rgba(11,37,69,.14);padding:1.65rem;box-shadow:0 18px 40px -30px rgba(11,37,69,.32)}
-.dr-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:.95rem;margin-bottom:1.1rem;border-bottom:2px solid var(--navy)}
-.dr-pane-head h3{font-size:1.45rem;color:var(--navy)}
-.dr-tag{padding:.25rem .75rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(19,168,168,.14);color:var(--signal-ink)}
-.dr-list{list-style:none;display:flex;flex-direction:column;gap:.85rem}
-.dr-row{display:grid;grid-template-columns:3.25rem minmax(0,1fr);gap:1rem;align-items:center;padding:1rem 1.1rem;border-radius:16px;background:#F4F7FA;border:1px solid rgba(11,37,69,.09);transition:transform .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease)}
-.dr-row:hover{transform:translateX(4px);border-color:var(--signal);background:#EAF4F3}
-.dr-idx{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;width:3.25rem;height:3.25rem;border-radius:0;background:#0B2545;color:#FFFFFF !important;border:2px solid #0B2545;font-family:var(--body);font-weight:700;font-size:1rem;letter-spacing:0;text-indent:0;text-align:center;flex:none;line-height:1;padding:0;margin:0}
-.dr-pane.rec-pane .dr-idx{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center;width:3.25rem;height:3.25rem;border-radius:0;background:#0B2545;color:#FFFFFF !important;border:2px solid #0B2545;line-height:1;text-align:center}
-.dr-row b{display:block;color:var(--navy);font-size:1.02rem;margin-bottom:.22rem}
-.dr-row span{display:block;color:#33474F;font-size:.94rem;line-height:1.52}
+.dr-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.dr-pane{border-radius:26px;background:#FFFFFF;border:1px solid rgba(11,37,69,.12);padding:clamp(1.35rem,2.6vw,1.9rem);box-shadow:0 24px 50px -36px rgba(11,37,69,.28)}
+.dr-pane-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid rgba(11,37,69,.12)}
+.dr-pane-head h3{font-size:1.5rem;color:var(--navy)}
+.dr-tag{padding:.3rem .8rem;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(19,168,168,.13);color:var(--signal-ink)}
+.dr-pane.rec-pane .dr-tag{background:rgba(245,165,36,.18);color:#7A4A00}
+.dr-list{list-style:none;display:flex;flex-direction:column;gap:.95rem}
+.dr-row{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.25rem 1.1rem 1.4rem;border-radius:18px;background:#F8FAFC;border:1px solid rgba(11,37,69,.09);border-left:4px solid var(--signal-ink);box-shadow:0 8px 20px -18px rgba(11,37,69,.25);transition:transform .28s var(--ease),border-color .28s var(--ease),background .28s var(--ease),box-shadow .28s var(--ease)}
+.dr-pane.rec-pane .dr-row{border-left-color:var(--lantern)}
+.dr-row:hover{transform:translateY(-2px);border-color:rgba(19,168,168,.45);border-left-color:var(--navy);background:#FFFFFF;box-shadow:0 16px 30px -22px rgba(11,37,69,.32)}
+.dr-pane.rec-pane .dr-row:hover{border-color:rgba(245,165,36,.55);border-left-color:var(--navy)}
+.dr-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.dr-idx{display:inline-flex;align-items:center;justify-content:center;padding:.24rem .66rem;border-radius:999px;background:#0B2545 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;font-family:var(--body);font-weight:700;font-size:.78rem;letter-spacing:.06em;line-height:1.2;opacity:1 !important}
+.dr-pane.rec-pane .dr-idx{background:#0B2545 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;opacity:1 !important}
+.dr-chip-note{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.dr-row b{display:block;color:var(--navy);font-size:1.05rem;line-height:1.3;margin-top:.1rem}
+.dr-row span{display:block;color:#33474F;font-size:.94rem;line-height:1.56}
+@media (max-width:900px){.dr-columns{grid-template-columns:1fr}}
 
 /* ---------- Gateway blueprint ---------- */
 .node{background:var(--navy);padding:clamp(4rem,9vw,8rem) 0;background-image:linear-gradient(rgba(143,216,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,216,216,.07) 1px,transparent 1px);background-size:44px 44px}
@@ -284,6 +298,19 @@ section{position:relative}
 .spec{padding:1.5rem 1rem 0 0}
 .spec b{display:block;font:600 clamp(2rem,3.7vw,3.5rem)/1 var(--display);font-stretch:82%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .spec span{display:block;margin-top:.5rem;color:var(--on-dark-soft);font-size:.94rem;line-height:1.4;max-width:12rem}
+
+/* ---------- Conclusion ---------- */
+.conc-sec{background:#F4F8F7;color:var(--ink);padding:clamp(3.5rem,7vw,6.5rem) 0}
+.conc-card{border-radius:26px;background:#FFFFFF;border:1.5px solid rgba(11,37,69,.16);padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:0 28px 60px -48px rgba(11,37,69,.35)}
+.conc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.1rem}
+.conc-head h2{font-size:clamp(2rem,4vw,3.3rem);color:var(--navy)}
+.conc-tag{display:inline-flex;align-items:center;padding:.38rem .85rem;border-radius:999px;background:rgba(19,168,168,.14);color:var(--signal-ink);font-weight:700;font-size:.86rem;letter-spacing:.03em;text-transform:uppercase}
+.conc-body{color:var(--ink-soft);font-size:1.02rem;line-height:1.7;max-width:68ch}
+.conc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.conc-pt{border-radius:18px;background:#F4F8F7;border:1px solid rgba(11,37,69,.12);padding:1.15rem}
+.conc-pt b{display:block;color:var(--navy);font-size:1rem;margin-bottom:.3rem}
+.conc-pt span{display:block;color:#33474F;font-size:.93rem;line-height:1.52}
+@media (max-width:900px){.conc-grid{grid-template-columns:1fr}}
 
 /* ---------- Reach ---------- */
 .reach{background:var(--mist);padding:clamp(4rem,9vw,8rem) 0}
@@ -334,6 +361,18 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tilt-card.is-missing .shot-missing{display:flex}
 .shot-missing{margin-bottom:0}
 
+/* ---------- References ---------- */
+.refs-sec{background:#F4F8F7;color:var(--ink);padding:clamp(3.5rem,7vw,6.5rem) 0}
+.refs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:2rem}
+.refs-head h2{font-size:clamp(2rem,4vw,3.3rem);color:var(--navy)}
+.refs-head p{color:var(--ink-soft);margin-top:.4rem;max-width:42rem}
+.refs-count{display:inline-flex;align-items:center;padding:.45rem .95rem;border-radius:999px;background:#FFFFFF;border:1px solid rgba(11,37,69,.16);color:var(--navy);font-weight:600;font-size:.9rem}
+.refs-panel{border-radius:24px;background:#FFFFFF;border:1.5px solid rgba(11,37,69,.14);padding:clamp(1.3rem,3vw,2.2rem)}
+.refs-list{list-style:none;counter-reset:ref;display:flex;flex-direction:column;gap:.9rem}
+.ref-item{counter-increment:ref;position:relative;padding-left:2.4rem;color:var(--ink);font-size:.97rem;line-height:1.6}
+.ref-item::before{content:counter(ref);position:absolute;left:0;top:.12rem;width:1.65rem;height:1.65rem;border-radius:999px;background:rgba(19,168,168,.14);color:var(--signal-ink);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.ref-item em{font-style:italic}
+.ref-item a{color:var(--signal-ink);word-break:break-word}
 /* ---------- Footer ---------- */
 footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2rem}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
@@ -834,16 +873,19 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
         </div>
         <ul class="dr-list">
           <li class="dr-row">
-            <span class="dr-idx">D1</span>
-            <div><b>Shared Backhaul vs. Local Services</b><span>A single satellite, 4G/5G, or fibre link lowers cost, while local caching and the SHA-256 vault keep core tools usable during outages.</span></div>
+            <div class="dr-meta"><span class="dr-idx">D1</span><span class="dr-chip-note">Backhaul &amp; Offline Vault</span></div>
+            <b>Shared Backhaul vs. Local Services</b>
+            <span>A single satellite, 4G/5G, or fibre link lowers cost, while local caching and the SHA-256 vault keep core tools usable during outages.</span>
           </li>
           <li class="dr-row">
-            <span class="dr-idx">D2</span>
-            <div><b>Fair Queuing &amp; Abuse Protection</b><span>Pairing sch_cake with MAC gating, a 40-thread portal, and a 3 s tarpit curbs heavy downloads and brute-force sign-in bursts.</span></div>
+            <div class="dr-meta"><span class="dr-idx">D2</span><span class="dr-chip-note">Fairness &amp; Security</span></div>
+            <b>Fair Queuing &amp; Abuse Protection</b>
+            <span>Pairing sch_cake with MAC gating, a 40-thread portal, and a 3 s tarpit curbs heavy downloads and brute-force sign-in bursts.</span>
           </li>
           <li class="dr-row">
-            <span class="dr-idx">D3</span>
-            <div><b>Lab Benchmarks vs. Field Reality</b><span>Controlled tests do not yet measure Orang Asli terrain range, monsoon/solar reserve margins, or peak household contention.</span></div>
+            <div class="dr-meta"><span class="dr-idx">D3</span><span class="dr-chip-note">Field Validation</span></div>
+            <b>Lab Benchmarks vs. Field Reality</b>
+            <span>Controlled tests do not yet measure Orang Asli terrain range, monsoon/solar reserve margins, or peak household contention.</span>
           </li>
         </ul>
       </div>
@@ -854,16 +896,19 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
         </div>
         <ul class="dr-list">
           <li class="dr-row">
-            <span class="dr-idx">R1</span>
-            <div><b>Secure Approvals Before Hardware Spend</b><span>Align JENDELA, MCMC, JAKOA, and Tok Batin or settlement committee sign-offs ahead of pole and backhaul commitments.</span></div>
+            <div class="dr-meta"><span class="dr-idx">R1</span><span class="dr-chip-note">Governance &amp; Site Access</span></div>
+            <b>Secure Approvals Before Hardware Spend</b>
+            <span>Align JENDELA, MCMC, JAKOA, and Tok Batin or settlement committee sign-offs ahead of pole and backhaul commitments.</span>
           </li>
           <li class="dr-row">
-            <span class="dr-idx">R2</span>
-            <div><b>Size Power &amp; Enclosures for Canopy/Rain</b><span>Specify IP65/IP66 enclosures and verify 12 V LiFePO4 + MPPT autonomy against overcast weather and ~RM150 ESP32 relay placement.</span></div>
+            <div class="dr-meta"><span class="dr-idx">R2</span><span class="dr-chip-note">Power &amp; Enclosures</span></div>
+            <b>Size Power &amp; Enclosures for Canopy/Rain</b>
+            <span>Specify IP65/IP66 enclosures and verify 12 V LiFePO4 + MPPT autonomy against overcast weather and ~RM150 ESP32 relay placement.</span>
           </li>
           <li class="dr-row">
-            <span class="dr-idx">R3</span>
-            <div><b>Run Phased Gombak Settlement Pilots</b><span>Validate 5 GHz links, captive portal flows, and fair-share limits with Kampung Orang Asli Gombak households before wider rollout.</span></div>
+            <div class="dr-meta"><span class="dr-idx">R3</span><span class="dr-chip-note">Kampung Orang Asli Gombak</span></div>
+            <b>Run Phased Gombak Settlement Pilots</b>
+            <span>Validate 5 GHz links, captive portal flows, and fair-share limits with Kampung Orang Asli Gombak households before wider rollout.</span>
           </li>
         </ul>
       </div>
@@ -940,6 +985,33 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
   </div>
 </section>
 
+<!-- ================= CONCLUSION ================= -->
+<section class="conc-sec" id="conclusion" data-theme="light">
+  <div class="wrap">
+    <div class="conc-card">
+      <div class="conc-head">
+        <h2>Conclusion</h2>
+        <span class="conc-tag">Summary</span>
+      </div>
+      <p class="conc-body">BridgeNet (SeRAN) shows that a single upstream connection—whether LEO satellite, 4G/5G CPE, or fibre—can serve dispersed rural homes reliably when paired with a Raspberry Pi 5 edge gateway, captive portal access (RFC 8910), MAC/tarpit admission control, sch_cake fairness, a SHA-256 offline vault, and solar-backed power inside weatherproof enclosures.</p>
+      <div class="conc-grid">
+        <div class="conc-pt">
+          <b>App-Free &amp; Secure Edge</b>
+          <span>Browser sign-in removes app friction while drop-by-default MAC gating, a 3-second tarpit, and sch_cake keep shared links fair and protected.</span>
+        </div>
+        <div class="conc-pt">
+          <b>Resilient Off-Grid Operation</b>
+          <span>A 12 V LiFePO4 battery with MPPT, IP65/IP66 enclosures, and an NVMe SHA-256 vault keep local resources reachable during power or backhaul dips.</span>
+        </div>
+        <div class="conc-pt">
+          <b>Disciplined Last-Mile Reach</b>
+          <span>Bridge-mode OpenWrt, directional 5 GHz links, and ~RM150 ESP32 relays capped at two hops extend coverage without multi-hop airtime collapse.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= REACH ================= -->
 <section class="reach sheet" id="reach" data-theme="light">
   <div class="wrap reach-grid">
@@ -979,6 +1051,29 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
         <figcaption>The whole BridgeNet network, from uplink to the last home</figcaption>
       </div>
     </figure>
+  </div>
+</section>
+<!-- ================= REFERENCES ================= -->
+<section class="refs-sec" id="references" data-theme="light">
+  <div class="wrap">
+    <div class="refs-head">
+      <div>
+        <h2>References</h2>
+        <p>Standards, institutional bodies, and technical documentation informing BridgeNet (SeRAN).</p>
+      </div>
+      <span class="refs-count">7 entries</span>
+    </div>
+    <div class="refs-panel">
+      <ol class="refs-list">
+        <li class="ref-item">Department of Orang Asli Development (JAKOA). (2024). <em>Settlement infrastructure and community engagement guidelines</em>. Ministry of Rural and Regional Development, Malaysia. <a href="https://www.jakoa.gov.my" target="_blank" rel="noopener noreferrer">https://www.jakoa.gov.my</a></li>
+        <li class="ref-item">Internet Engineering Task Force (IETF). (2020). <em>DHCP and Router Advertisement options for the Captive Portal API</em> (RFC 8910). <a href="https://doi.org/10.17487/RFC8910" target="_blank" rel="noopener noreferrer">https://doi.org/10.17487/RFC8910</a></li>
+        <li class="ref-item">Kementerian Komunikasi / Malaysian Communications and Multimedia Commission (MCMC). (2024). <em>Jalinan Digital Negara (JENDELA) rural connectivity and spectrum framework</em>. <a href="https://www.mcmc.gov.my" target="_blank" rel="noopener noreferrer">https://www.mcmc.gov.my</a></li>
+        <li class="ref-item">Linux Kernel Networking Team. (2024). <em>Common Applications Kept Enhanced (CAKE) queue management discipline</em>. Linux Kernel Documentation. <a href="https://man7.org/linux/man-pages/man8/tc-cake.8.html" target="_blank" rel="noopener noreferrer">https://man7.org/linux/man-pages/man8/tc-cake.8.html</a></li>
+        <li class="ref-item">OpenWrt Project. (2024). <em>Bridge-mode wireless access points and client isolation documentation</em>. <a href="https://openwrt.org/docs/guide-user/network/wifi/basic" target="_blank" rel="noopener noreferrer">https://openwrt.org/docs/guide-user/network/wifi/basic</a></li>
+        <li class="ref-item">Raspberry Pi Ltd. (2024). <em>Raspberry Pi 5 hardware and PCIe NVMe interface documentation</em>. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html" target="_blank" rel="noopener noreferrer">https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html</a></li>
+        <li class="ref-item">The IEEE 802.11 Working Group. (2021). <em>IEEE Standard for Information Technology—Telecommunications and information exchange between systems local and metropolitan area networks (IEEE Std 802.11-2020)</em>. <a href="https://standards.ieee.org/ieee/802.11/7028/" target="_blank" rel="noopener noreferrer">https://standards.ieee.org/ieee/802.11/7028/</a></li>
+      </ol>
+    </div>
   </div>
 </section>
 </main>
@@ -1236,8 +1331,8 @@ function updateJourney(){
   const pt=routeProg.getPointAtLength(rLen*pr);routeDot.setAttribute('cx',pt.x.toFixed(1));routeDot.setAttribute('cy',pt.y.toFixed(1));
   STEPS.forEach((s,i)=>{
     const m=M.steps[i],d=Math.abs(yc-c[i])/(S.vh*.7);
-    s.el.style.opacity=(1-clamp(d)*.75).toFixed(2);
-    const p=ease(clamp((S.y+S.vh*.95-m.figTop)/(S.vh*.55)));
+    s.el.style.opacity=(1-clamp(d)*.18).toFixed(2);
+    const p=ease(clamp((S.y+S.vh*1.08-m.figTop)/(S.vh*.42)));
     s.frame.style.clipPath=`inset(${((1-p)*100).toFixed(1)}% 0 0 0 round 20px)`;
     s.img_.style.transform=`scale(${(1.1-.1*p).toFixed(3)})`;
   });
