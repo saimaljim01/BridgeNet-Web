@@ -386,6 +386,22 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .ref-item::before{content:counter(ref);position:absolute;left:0;top:.12rem;width:1.65rem;height:1.65rem;border-radius:999px;background:rgba(19,168,168,.14);color:var(--signal-ink);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .ref-item em{font-style:italic}
 .ref-item a{color:var(--signal-ink);word-break:break-word}
+/* ---------- Contributors ---------- */
+.team-sec{background:#071923;color:var(--on-dark);padding:clamp(3.5rem,7vw,6rem) 0}
+.team-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem;margin-bottom:2rem}
+.team-head h2{font-size:clamp(2rem,4vw,3.1rem);color:var(--on-dark)}
+.team-head p{color:var(--on-dark-soft);margin-top:.45rem;max-width:44rem}
+.affil-badges{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
+.affil-badge{display:inline-flex;align-items:center;gap:.7rem;padding:.55rem .95rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--on-dark);font-size:.88rem;font-weight:600}
+.affil-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:block}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.member-card{border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.45rem}
+.member-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.member-num{font-weight:700;font-size:.82rem;color:var(--signal-ink);background:rgba(19,168,168,.16);padding:.2rem .55rem;border-radius:999px}
+.member-matric{font-variant-numeric:tabular-nums;font-size:.88rem;color:var(--amber);font-weight:600}
+.member-name{font-size:1.05rem;font-weight:600;line-height:1.35;color:var(--on-dark)}
+.member-meta{font-size:.88rem;color:var(--on-dark-soft)}
+
 /* ---------- Footer ---------- */
 footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2rem}
 .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
@@ -414,6 +430,7 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
   .specs{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .nav-links{display:none}
@@ -448,6 +465,7 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 }
 @media (max-width:560px){
   .specs{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr}
   .nav .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1073,6 +1091,70 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
         <li class="ref-item">Raspberry Pi Ltd. (2024). <em>Raspberry Pi 5 hardware and PCIe NVMe interface documentation</em>. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html" target="_blank" rel="noopener noreferrer">https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html</a></li>
         <li class="ref-item">The IEEE 802.11 Working Group. (2021). <em>IEEE Standard for Information Technology—Telecommunications and information exchange between systems local and metropolitan area networks (IEEE Std 802.11-2020)</em>. <a href="https://standards.ieee.org/ieee/802.11/7028/" target="_blank" rel="noopener noreferrer">https://standards.ieee.org/ieee/802.11/7028/</a></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTRIBUTORS ================= -->
+<section class="team-sec" id="team" data-theme="dark">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <h2>Project Contributors</h2>
+        <p>Built by Computer Science students at the Kulliyyah of Information and Communication Technology (KICT), International Islamic University Malaysia (IIUM), as part of IoTeams.</p>
+      </div>
+      <div class="affil-badges" aria-label="University and community affiliations">
+        <div class="affil-badge">
+          <svg class="affil-logo" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0B2545"/>
+            <circle cx="18" cy="18" r="11" fill="none" stroke="#F5A524" stroke-width="1.8"/>
+            <path d="M10 21h16M18 9v18M12.5 14.5c2 2.2 9 2.2 11 0" fill="none" stroke="#13A8A8" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>International Islamic University Malaysia (IIUM) &middot; KICT</span>
+        </div>
+        <div class="affil-badge">
+          <svg class="affil-logo" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0D2F3B"/>
+            <path d="M8 22c3-6 7-8 10-8s7 2 10 8" fill="none" stroke="#13A8A8" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="12" r="3" fill="#F5A524"/>
+            <circle cx="10" cy="23" r="2.2" fill="#FFFFFF"/>
+            <circle cx="26" cy="23" r="2.2" fill="#FFFFFF"/>
+          </svg>
+          <span>IoTeams Member</span>
+        </div>
+      </div>
+    </div>
+    <div class="team-grid">
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#01</span><span class="member-matric">2615369</span></div>
+        <div class="member-name">Saim Al Jim</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#02</span><span class="member-matric">2617159</span></div>
+        <div class="member-name">Ahmad Mirza Mumtaz Bin Zulkifli</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#03</span><span class="member-matric">2610173</span></div>
+        <div class="member-name">Syahmi Hariz</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#04</span><span class="member-matric">2617273</span></div>
+        <div class="member-name">Sarwar Rahman</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#05</span><span class="member-matric">2619203</span></div>
+        <div class="member-name">Adif Hakimi</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
+      <article class="member-card">
+        <div class="member-top"><span class="member-num">#06</span><span class="member-matric">2619723</span></div>
+        <div class="member-name">Anas Izzuddin</div>
+        <div class="member-meta">CS, KICT &middot; IIUM &middot; IoTeams</div>
+      </article>
     </div>
   </div>
 </section>
