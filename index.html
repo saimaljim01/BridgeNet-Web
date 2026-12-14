@@ -386,28 +386,23 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .ref-item::before{content:counter(ref);position:absolute;left:0;top:.12rem;width:1.65rem;height:1.65rem;border-radius:999px;background:rgba(19,168,168,.14);color:var(--signal-ink);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .ref-item em{font-style:italic}
 .ref-item a{color:var(--signal-ink);word-break:break-word}
-/* ---------- Contributors ---------- */
-.team-sec{background:#F4F8F7;color:var(--ink);padding:clamp(3.5rem,7vw,6.2rem) 0}
-.team-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.25rem 2rem;margin-bottom:2rem}
-.team-head h2{font-size:clamp(2rem,4vw,3.3rem);color:var(--navy)}
-.team-head p{color:var(--ink-soft);margin-top:.45rem;max-width:44rem}
-.affil-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
-.affil-item{display:inline-flex;align-items:center;gap:.7rem;color:var(--navy);font-size:.92rem;font-weight:600}
-.affil-logo{height:30px;width:auto;max-width:96px;flex:0 0 auto;object-fit:contain;display:block}
-.team-sheet{border-radius:24px;background:#FFFFFF;border:1.5px solid rgba(11,37,69,.14);overflow:hidden}
-.team-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.member-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.05rem 1.45rem;border-bottom:1px solid rgba(11,37,69,.1)}
-.member-row:nth-last-child(-n+2){border-bottom:none}
-.member-row:nth-child(odd){border-right:1px solid rgba(11,37,69,.1)}
-.member-left{display:flex;align-items:baseline;gap:.7rem;min-width:0}
-.member-idx{font-variant-numeric:tabular-nums;font-size:.86rem;font-weight:700;color:var(--signal-ink);flex:0 0 auto}
-.member-name{font-size:1rem;font-weight:600;color:var(--navy);line-height:1.4}
-.member-right{font-variant-numeric:tabular-nums;font-size:.88rem;color:var(--ink-soft);white-space:nowrap;flex:0 0 auto}
-
-/* ---------- Footer ---------- */
+/* ---------- Footer & Contributors ---------- */
 footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2rem}
 .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
 .foot .brand{font-size:1.8rem}
+.team-block{margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid rgba(255,255,255,.12)}
+.team-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:1.15rem}
+.team-head h3{font-size:clamp(1.25rem,2vw,1.6rem);color:var(--on-dark)}
+.team-head p{color:var(--on-dark-soft);margin-top:.25rem;font-size:.92rem}
+.affil-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.15rem}
+.affil-item{display:inline-flex;align-items:center;gap:.6rem;color:var(--on-dark-soft);font-size:.88rem;font-weight:500}
+.affil-logo{height:24px;width:auto;max-width:76px;flex:0 0 auto;object-fit:contain;background:rgba(255,255,255,.94);padding:2px;border-radius:4px;display:block}
+.team-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem 2.25rem}
+.member-row{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;padding:.58rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.member-left{display:flex;align-items:baseline;gap:.55rem;min-width:0}
+.member-idx{font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:700;color:var(--signal);flex:0 0 auto}
+.member-name{font-size:.92rem;font-weight:500;color:var(--on-dark);line-height:1.35}
+.member-right{font-variant-numeric:tabular-nums;font-size:.84rem;color:var(--on-dark-soft);white-space:nowrap;flex:0 0 auto}
 .legal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);color:var(--on-dark-soft);font-size:.9rem}
 .legal .copy{white-space:nowrap}
 
@@ -432,7 +427,7 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
   .specs{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
-  .team-list{grid-template-columns:1fr}
+  .team-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .nav-links{display:none}
@@ -467,7 +462,7 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 }
 @media (max-width:560px){
   .specs{grid-template-columns:repeat(2,1fr)}
-  .team-list{grid-template-columns:1fr}.member-row:nth-child(odd){border-right:none}.member-row:nth-last-child(-n+2){border-bottom:1px solid rgba(11,37,69,.1)}.member-row:last-child{border-bottom:none}
+  .team-list{grid-template-columns:repeat(2,minmax(0,1fr))}.member-row:nth-child(odd){border-right:none}.member-row:nth-last-child(-n+2){border-bottom:1px solid rgba(11,37,69,.1)}.member-row:last-child{border-bottom:none}
   .nav .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1097,26 +1092,30 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
   </div>
 </section>
 
-<!-- ================= CONTRIBUTORS ================= -->
-<section class="team-sec" id="team" data-theme="light">
+</main>
+
+<footer id="team" data-theme="dark">
   <div class="wrap">
-    <div class="team-head">
-      <div>
-        <h2>Project Team</h2>
-        <p>CS, KICT · International Islamic University Malaysia (IIUM) · IoTeams</p>
-      </div>
-      <div class="affil-row" aria-label="IIUM and IoTeams">
-        <div class="affil-item">
-          <img class="affil-logo" src="iium-edu-my-logo.png" alt="International Islamic University Malaysia" loading="lazy" />
-          <span>IIUM · KICT</span>
-        </div>
-        <div class="affil-item">
-          <img class="affil-logo" src="ioteams-logo.png" alt="IoTeams" loading="lazy" />
-          <span>IoTeams</span>
-        </div>
-      </div>
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B2545"/><path d="M10 42Q32 10 54 42" fill="none" stroke="#13A8A8" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="42" r="6" fill="#F5A524"/><circle cx="54" cy="42" r="6" fill="#F5A524"/><circle cx="32" cy="26" r="3.5" fill="#fff"/></svg>BridgeNet</a></div>
     </div>
-    <div class="team-sheet">
+    <div class="team-block">
+      <div class="team-head">
+        <div>
+          <h3>Project Team</h3>
+          <p>CS, KICT · International Islamic University Malaysia (IIUM) · IoTeams</p>
+        </div>
+        <div class="affil-row" aria-label="IIUM and IoTeams">
+          <div class="affil-item">
+            <img class="affil-logo" src="iium-edu-my-logo.png" alt="International Islamic University Malaysia" loading="lazy" />
+            <span>IIUM · KICT</span>
+          </div>
+          <div class="affil-item">
+            <img class="affil-logo" src="ioteams-logo.png" alt="IoTeams" loading="lazy" />
+            <span>IoTeams</span>
+          </div>
+        </div>
+      </div>
       <div class="team-list">
         <div class="member-row">
           <div class="member-left"><span class="member-idx">01</span><span class="member-name">Saim Al Jim</span></div>
@@ -1143,15 +1142,6 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
           <span class="member-right">2619723</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div><a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B2545"/><path d="M10 42Q32 10 54 42" fill="none" stroke="#13A8A8" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="42" r="6" fill="#F5A524"/><circle cx="54" cy="42" r="6" fill="#F5A524"/><circle cx="32" cy="26" r="3.5" fill="#fff"/></svg>BridgeNet</a></div>
     </div>
     <div class="legal">
       <span>Rural community edge architecture. Low-cost, off-grid and resilient.</span>
