@@ -393,7 +393,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .team-head p{color:var(--on-dark-soft);margin-top:.45rem;max-width:44rem}
 .affil-badges{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
 .affil-badge{display:inline-flex;align-items:center;gap:.7rem;padding:.55rem .95rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--on-dark);font-size:.88rem;font-weight:600}
-.affil-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:block}
+.affil-logo{width:28px;height:28px;flex:0 0 auto;border-radius:6px;object-fit:contain;background:#FFFFFF;padding:2px;display:block}
 .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .member-card{border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.11);padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.45rem}
 .member-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
@@ -1105,21 +1105,11 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
       </div>
       <div class="affil-badges" aria-label="University and community affiliations">
         <div class="affil-badge">
-          <svg class="affil-logo" viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#0B2545"/>
-            <circle cx="18" cy="18" r="11" fill="none" stroke="#F5A524" stroke-width="1.8"/>
-            <path d="M10 21h16M18 9v18M12.5 14.5c2 2.2 9 2.2 11 0" fill="none" stroke="#13A8A8" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
+          <img class="affil-logo" src="iium-edu-my-logo.png" alt="International Islamic University Malaysia logo" loading="lazy" />
           <span>International Islamic University Malaysia (IIUM) &middot; KICT</span>
         </div>
         <div class="affil-badge">
-          <svg class="affil-logo" viewBox="0 0 36 36" aria-hidden="true">
-            <rect width="36" height="36" rx="9" fill="#0D2F3B"/>
-            <path d="M8 22c3-6 7-8 10-8s7 2 10 8" fill="none" stroke="#13A8A8" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="18" cy="12" r="3" fill="#F5A524"/>
-            <circle cx="10" cy="23" r="2.2" fill="#FFFFFF"/>
-            <circle cx="26" cy="23" r="2.2" fill="#FFFFFF"/>
-          </svg>
+          <img class="affil-logo" src="ioteams-logo.png" alt="IoTeams logo" loading="lazy" />
           <span>IoTeams Member</span>
         </div>
       </div>
