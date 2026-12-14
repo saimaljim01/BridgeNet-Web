@@ -1086,9 +1086,6 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
   <div class="wrap">
     <div class="foot">
       <div><a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B2545"/><path d="M10 42Q32 10 54 42" fill="none" stroke="#13A8A8" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="42" r="6" fill="#F5A524"/><circle cx="54" cy="42" r="6" fill="#F5A524"/><circle cx="32" cy="26" r="3.5" fill="#fff"/></svg>BridgeNet</a></div>
-      <div><h4>First pilot area</h4><p>Kampung Orang Asli Gombak</p></div>
-      <div><h4>Approvals with</h4><p>JENDELA, MCMC, JAKOA and village leaders</p></div>
-      <div><h4>Local time in Kuala Lumpur</h4><b id="clock">--:--:--</b></div>
     </div>
     <p class="legal">Rural community edge architecture. Low-cost, off-grid and resilient.</p>
   </div>
@@ -1501,8 +1498,6 @@ function updateNav(h){
   let cur='';for(const s of M.secs){if(s.id&&S.y+S.vh*.4>=s.top&&S.y+S.vh*.4<s.bottom)cur=s.id}
   navLinks.forEach(a=>a.setAttribute('aria-current',a.dataset.sec===cur?'true':'false'));
 }
-const clock=$('#clock'),fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-const tickClock=()=>{clock.textContent=fmt.format(new Date())};tickClock();setInterval(tickClock,1000);
 addEventListener('scroll',()=>{const y=scrollY,d=y-S.lastY;if(Math.abs(d)>6){nav.dataset.hide=(d>0&&y>240)?'true':'false';S.lastY=y}},{passive:true});
 
 /* ====================================================== CURSOR + MAGNETIC */
