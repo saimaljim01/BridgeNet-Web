@@ -388,12 +388,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .ref-item a{color:var(--signal-ink);word-break:break-word}
 /* ---------- Footer ---------- */
 footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2rem}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
-.foot h4{font:500 .95rem var(--body);color:var(--on-dark-soft);margin-bottom:.5rem}
-.foot p,.foot b{font:600 1.3rem/1.3 var(--display);font-stretch:88%;letter-spacing:-.02em}
-.foot b{font-variant-numeric:tabular-nums}
+.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
 .foot .brand{font-size:1.8rem}
-.legal{margin-top:3rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);color:var(--on-dark-soft);font-size:.9rem}
+.legal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);color:var(--on-dark-soft);font-size:.9rem}
+.legal .copy{white-space:nowrap}
 
 /* ---------- Dialog ---------- */
 .dlg h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.4rem}
@@ -416,7 +414,6 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
   .specs{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}
-  .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .nav-links{display:none}
@@ -451,7 +448,6 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
 }
 @media (max-width:560px){
   .specs{grid-template-columns:repeat(2,1fr)}
-  .foot{grid-template-columns:1fr}
   .nav .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1087,7 +1083,10 @@ footer{background:#04121A;color:var(--on-dark);padding:clamp(3rem,6vw,5rem) 0 2r
     <div class="foot">
       <div><a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0B2545"/><path d="M10 42Q32 10 54 42" fill="none" stroke="#13A8A8" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="42" r="6" fill="#F5A524"/><circle cx="54" cy="42" r="6" fill="#F5A524"/><circle cx="32" cy="26" r="3.5" fill="#fff"/></svg>BridgeNet</a></div>
     </div>
-    <p class="legal">Rural community edge architecture. Low-cost, off-grid and resilient.</p>
+    <div class="legal">
+      <span>Rural community edge architecture. Low-cost, off-grid and resilient.</span>
+      <span class="copy">&copy; 2026 BridgeNet. All rights reserved.</span>
+    </div>
   </div>
 </footer>
 
